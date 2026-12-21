@@ -1,0 +1,1 @@
+<includeonly><div class="card"><span class="k">{{{1}}}</span><span class="v">{{{2}}}</span></div></includeonly><noinclude>One card of a card row. Put several inside <code><nowiki><div class="cards"> … </div></nowiki></code>. Usage: <code><nowiki>{{Card|Launched|2371}}</nowiki></code></noinclude>

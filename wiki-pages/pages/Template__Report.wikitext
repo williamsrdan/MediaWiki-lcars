@@ -1,0 +1,3 @@
+<includeonly><div class="report mw-collapsible mw-collapsed" data-expandtext="{{{open|Full report}}}" data-collapsetext="{{{close|Hide report}}}"><div class="mw-collapsible-content body">
+{{{1}}}
+</div></div></includeonly><noinclude>Collapsed box opened by a FULL REPORT button. Usage: <code><nowiki>{{Report|text}}</nowiki></code>; optional <code>open=</code> and <code>close=</code> change the button labels. For long reports with headings, write the HTML directly (see the skin documentation).</noinclude>

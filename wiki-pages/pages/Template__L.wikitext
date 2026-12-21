@@ -1,0 +1,1 @@
+<includeonly><span class="lk">[[{{{1}}}|{{{2|{{{1}}}}}}]]</span></includeonly><noinclude>Plain inline link without the pill button. Usage: <code><nowiki>{{L|Page name|shown text}}</nowiki></code>. Ordinary <code><nowiki>[[links]]</nowiki></code> stay pills.</noinclude>

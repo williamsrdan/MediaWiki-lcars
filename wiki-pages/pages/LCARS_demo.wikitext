@@ -1,0 +1,131 @@
+__NOTOC__
+{{Dept nav|engineering}}
+{{Lede|This page shows every content part that the LCARS skin styles. Copy any block into your own pages; the source of this page is the quickest reference.}}
+
+<div class="jump">[[#text|Text and links]][[#boxes|Boxes]][[#data|Data]][[#lists|Lists]][[#timeline|Timeline]][[#register|Register]][[#tools|Calculators]]</div>
+
+<span id="text"></span>
+== Text and links ==
+{{Tag|c}}A paragraph can start with a tag. Ordinary links such as [[Main Page]] are pill buttons; a page that does not exist yet, such as [[A page not written yet]], is a mauve pill; [https://www.mediawiki.org an external link] is yellow. Inside running text, use the plain link template for a quieter look: {{L|Main Page|the main page}}. {{Note|Archive notes like this one are hidden until the reader presses the ARCHIVE NOTES button.}}
+
+{{Tag|b}} {{Tag|r}} {{Tag|x}} {{Tag|o}} The five tag colours.
+
+Coloured buttons: <span class="c-orange">[[Main Page|Orange]]</span> <span class="c-mauve">[[Main Page|Mauve]]</span> <span class="c-yellow">[[Main Page|Yellow]]</span> <span class="c-blue">[[Main Page|Blue]]</span> <span class="c-lavender">[[Main Page|Lavender]]</span> <span class="c-red">[[Main Page|Red]]</span> <span class="c-green">[[Main Page|Green]]</span>
+
+=== Button grid ===
+<div class="btn-grid"><span class="c-orange">[[Main Page|<small>Engineering</small>Warp propulsion]]</span><span class="c-orange">[[Main Page|<small>Engineering</small>Power grid]]</span><span class="c-blue">[[Main Page|<small>Sciences</small>Star charts]]</span><span class="c-lavender">[[Main Page|<small>Medical</small>Sickbay]]</span><span class="c-mauve">[[Main Page|<small>Command</small>Crew & duties]]</span><span class="c-red">[[Main Page|<small>Tactical</small>Shields]]</span></div>
+
+=== Status board ===
+<div class="status-board">[[Main Page|<span>Warp drive</span><span class="st">Nominal</span>]] [[Main Page|<span>Shields</span><span class="st amber">Charging</span>]] [[Main Page|<span>Life support</span><span class="st">Nominal</span>]]</div>
+
+<span id="boxes"></span>
+== Boxes ==
+<div class="spec">
+{{Spec item|Length|344 m}}
+{{Spec item|Decks|15}}
+{{Spec item|Crew|141}}
+{{Spec item|Top speed|Warp 9.975}}
+</div>
+
+<div class="cards">
+{{Card|Launched|2371}}
+{{Card|Class|Intrepid}}
+{{Card|Registry|NCC-00000}}
+</div>
+
+<div class="memo"><div class="from">Chief Engineer // Bulletin</div>
+A memo has a coloured top bar and a sender line.
+</div>
+
+<div class="note">A plain note box.</div>
+<div class="note warn">A warning note (red edge).</div>
+<div class="note idea">An idea or tip (yellow edge).</div>
+<div class="note real">A real-world fact (green edge).</div>
+
+{{Caution|Yellow caution box.}}
+{{Danger|Red danger box.}}
+
+{{Diagram|Lcars-sample|A schematic in a framed panel. Any SVG works.}}
+
+{{Report|A collapsed report. Press the button to open it. Reports can hold any wikitext, including headings and tables.}}
+
+<span id="data"></span>
+== Data ==
+<div class="table-wrap">
+<table class="data">
+<tr><th>System</th><th>Status</th><th>Notes</th></tr>
+<tr><td>Warp core</td><td>Online</td><td>{{Tag|c}}Output nominal.</td></tr>
+<tr><td>Deflector</td><td>Standby</td><td>{{Tag|x}}Recalibration due.</td></tr>
+</table>
+</div>
+
+{| class="wikitable lcars-blue"
+! Wikitable !! with !! a blue header
+|-
+| Standard || wikitable || markup
+|-
+| class="lcars-red" | One red cell || works || too
+|}
+
+<span id="lists"></span>
+== Lists ==
+* Bullets are blue bars.
+* They take the colour of an <code>lcars-…</code> wrapper:
+<div class="lcars-mauve">
+* A bullet inside <code><nowiki><div class="lcars-mauve"></nowiki></code>.
+</div>
+
+<ul class="check">
+<li>A checklist item</li>
+<li>Another checklist item</li>
+</ul>
+
+<ol class="proc">
+<li>Numbered procedure step.</li>
+<li>Steps get large numbers.</li>
+</ol>
+
+<span id="timeline"></span>
+== Timeline ==
+<div class="filters" data-filter="demo-tl" data-cats="all:All;tech:Technology;contact:First contact" data-placeholder="Search the timeline"></div>
+<ul class="tl" id="demo-tl">
+<li class="era" data-cat="tech contact"><h3>An era heading</h3></li>
+<li data-cat="tech"><span class="dot"></span>
+<div class="tl-head"><span class="yr">2063</span><span class="sep">–</span><span class="cat">Technology</span>{{Tag|c}}</div>
+<p>A timeline entry. The filter buttons above show and hide entries by their <code>data-cat</code> words.</p>
+<div class="report mw-collapsible mw-collapsed" data-expandtext="Full report" data-collapsetext="Hide report"><div class="mw-collapsible-content body">
+<h4>A report heading</h4>
+<p>Long text for the entry.</p>
+</div></div>
+</li>
+<li data-cat="contact"><span class="dot"></span>
+<div class="tl-head"><span class="yr">2151</span><span class="sep">–</span><span class="cat">First contact</span>{{Tag|r}}</div>
+<p>Another entry, in a different category.</p>
+</li>
+</ul>
+
+<span id="register"></span>
+== Register ==
+<div class="filters" data-filter="demo-reg" data-cats="all:All;a:Group A;b:Group B" data-placeholder="Search the register"></div>
+<div class="reg" id="demo-reg">
+<div data-cat="a">
+<h3>First item</h3>
+<div class="meta">Group A · subtitle</div>
+<dl><dt>Length</dt><dd>about 225 m</dd><dt>Crew</dt><dd>about 80</dd></dl>
+</div>
+<div data-cat="b">
+<h3>Second item</h3>
+<div class="meta">Group B · subtitle</div>
+<dl><dt>Length</dt><dd>about 640 m</dd><dt>Crew</dt><dd>about 1,000</dd></dl>
+</div>
+</div>
+
+<span id="tools"></span>
+== Calculators ==
+Warp speed and travel time:
+<div class="tool" id="warp-calc"></div>
+
+Stardate converter:
+<div class="tool" id="sd-calc"></div>
+
+[[Category:LCARS demo]]

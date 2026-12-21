@@ -1,0 +1,1 @@
+<includeonly><span class="tag tag-c">Fleet record</span></includeonly><noinclude>Label for <code><nowiki>{{Tag|c}}</nowiki></code>. Change the text to suit your wiki.</noinclude>

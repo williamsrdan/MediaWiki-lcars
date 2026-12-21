@@ -1,0 +1,3 @@
+<includeonly>{{Tag/{{{1}}}}}</includeonly><noinclude>Small coloured label at the start of a paragraph. Usage: <code><nowiki>{{Tag|c}}</nowiki></code>.
+* c = orange, b = lavender, r = green, x = blue, o = yellow
+Edit the subpages ([[Template:Tag/c]] and so on) to change the wording.</noinclude>

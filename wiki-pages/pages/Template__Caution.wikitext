@@ -1,0 +1,1 @@
+<includeonly><div class="caution"><b>CAUTION</b> — {{{1}}}</div></includeonly><noinclude>Yellow caution box. Usage: <code><nowiki>{{Caution|text}}</nowiki></code></noinclude>

@@ -1,5 +1,3 @@
-# MediaWiki-lcars
-An LCARS skin for MediaWiki 
 # LCARS skin for MediaWiki
 
 A fan-made MediaWiki skin inspired by the computer screens of *Star Trek*: an orange elbow frame, coloured
@@ -39,9 +37,9 @@ boxes, calculators) so you can build pages that look like a starship's library c
 ## Install
 1. Put the skin in your wiki's `skins` folder **in a folder named `Lcars`**, so that `skins/Lcars/skin.json`
    exists. Either:
-   - `git clone https://github.com/williamsrdan/mediawiki-lcars.git skins/Lcars`, or
+   - `git clone https://github.com/williamsrdan/MediaWiki-lcars.git skins/Lcars`, or
    - download the ZIP from GitHub, unzip it, and rename the folder (GitHub calls it
-     `mediawiki-lcars-main`) to `Lcars`. Make sure there is no extra folder level inside it.
+     `MediaWiki-lcars-main`) to `Lcars`. Make sure there is no extra folder level inside it.
 2. Add to the end of `LocalSettings.php`:
    ```php
    wfLoadSkin( 'Lcars' );

@@ -1,0 +1,10 @@
+{
+	"@metadata": {
+		"authors": [
+			"WRD"
+		]
+	},
+	"skinname-lcars": "LCARS",
+	"lcars-desc": "A fan-made, LCARS-inspired skin. Not affiliated with or endorsed by Star Trek, Paramount or CBS.",
+	"lcars-readout": "ACCESS GRANTED\n%CODE%"
+}

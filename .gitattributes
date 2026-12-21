@@ -1,0 +1,3 @@
+# Keep screenshots and repository files out of release downloads
+/screenshots export-ignore
+/.gitattributes export-ignore

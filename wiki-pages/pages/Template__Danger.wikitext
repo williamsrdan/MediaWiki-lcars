@@ -1,0 +1,1 @@
+<includeonly><div class="danger"><b>DANGER</b> — {{{1}}}</div></includeonly><noinclude>Red warning box. Usage: <code><nowiki>{{Danger|text}}</nowiki></code></noinclude>

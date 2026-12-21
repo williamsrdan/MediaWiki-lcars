@@ -1,0 +1,58 @@
+<div class="frame">
+
+	<div class="elbow">
+		<div class="lcars-readout" id="lcars-readout" aria-hidden="true"></div>
+		<form class="lcars-search" action="{{#data-search-box}}{{form-action}}{{/data-search-box}}" role="search">
+			<input type="hidden" name="title" value="Special:Search">
+			<input type="search" name="search" placeholder="Search" accesskey="f" aria-label="Search">
+		</form>
+	</div>
+
+	<header class="head">
+		<div class="topbar">
+			<nav class="seg grow lcars-user" aria-label="User menu"><ul class="lcars-personal">{{{data-portlets.data-personal.html-items}}}</ul></nav>
+			<span class="seg lav" aria-hidden="true"></span><span class="seg blu" aria-hidden="true"></span><span class="seg end" aria-hidden="true"></span>
+		</div>
+		<div class="head-row">
+			<nav class="lcars-tabs" aria-label="Page tools">
+				<ul class="tabs-ns">{{{data-portlets.data-namespaces.html-items}}}</ul>
+				<ul class="tabs-views">{{{data-portlets.data-views.html-items}}}</ul>
+				<ul class="tabs-actions">{{{data-portlets.data-actions.html-items}}}</ul>
+			</nav>
+		</div>
+	</header>
+
+	<aside class="side">
+		<nav class="side-nav" aria-label="Site navigation">
+			{{#data-portlets-sidebar}}
+				{{#data-portlets-first}}<ul>{{{html-items}}}</ul>{{/data-portlets-first}}
+				{{#array-portlets-rest}}<ul class="side-extra">{{{html-items}}}</ul>{{/array-portlets-rest}}
+			{{/data-portlets-sidebar}}
+		</nav>
+		<div class="side-fill" aria-hidden="true"></div>
+	</aside>
+
+	<main class="screen" id="content">
+		{{{html-site-notice}}}
+		{{{html-newtalk}}}
+		{{{html-indicators}}}
+		{{{html-title-heading}}}
+		<div class="mw-body-content">
+			{{{html-subtitle}}}
+			{{{html-undelete-link}}}
+			{{{html-body-content}}}
+			{{{html-categories}}}
+			{{{html-after-content}}}
+		</div>
+	</main>
+
+	<footer class="botbar">
+		<div class="seg grow lcars-footer">
+			{{#data-footer}}
+				{{#data-info}}<ul>{{#array-items}}<li>{{{html}}}</li>{{/array-items}}</ul>{{/data-info}}
+				{{#data-places}}<ul>{{#array-items}}<li>{{{html}}}</li>{{/array-items}}</ul>{{/data-places}}
+			{{/data-footer}}
+		</div>
+		<span class="seg lav" aria-hidden="true"></span><span class="seg end" aria-hidden="true"></span>
+	</footer>
+</div>

@@ -1,0 +1,7 @@
+<includeonly>{{Dept nav/{{{1|main}}}}}</includeonly><noinclude>
+Department bar (and optional record bar) shown at the top of a page. It also sets the page's accent colour.
+
+Usage: <code><nowiki>{{Dept nav|engineering}}</nowiki></code> loads [[Template:Dept nav/engineering]]. With no key it loads [[Template:Dept nav/main]].
+
+To add a department, copy one of the subpages to a new name and edit its buttons. See the skin's documentation for the classes used.
+</noinclude>

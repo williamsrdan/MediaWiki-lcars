@@ -1,0 +1,717 @@
+/* LCARS skin for MediaWiki 1.39+ (tested on 1.39 and 1.47) */
+/* Antonio (SIL Open Font License 1.1) is bundled in resources/fonts; no requests to outside font services. */
+@font-face{font-family:"Antonio";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/antonio-latin-400-normal.woff2) format("woff2");
+unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Antonio";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/antonio-latin-700-normal.woff2) format("woff2");
+unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Antonio";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/antonio-latin-ext-400-normal.woff2) format("woff2");
+unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Antonio";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/antonio-latin-ext-700-normal.woff2) format("woff2");
+unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+:root{--orange:#ff9900;--yellow:#ffcc66;--blue:#9999cc;--lavender:#cc99cc;--mauve:#ff6666;--red:#cc3333;
+--panel:#111115;--line:#22222a;--text:#ffe9c7;--muted:#8a8aa0;--side:170px;--bar:30px;--gap:4px}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#000}
+body{color:var(--text);font-family:"Antonio","Arial Narrow",sans-serif;font-size:18px;letter-spacing:.05em}
+
+/* frame */
+.frame{display:grid;grid-template-columns:var(--side) 1fr;grid-template-rows:auto minmax(0,1fr) auto;
+height:100vh;height:100dvh;margin:0 auto;padding:16px}
+.elbow{grid-column:1;grid-row:1;min-height:110px;background:var(--orange);border-top-left-radius:70px;
+display:flex;flex-direction:column;justify-content:flex-end;gap:4px;padding:0 10px 10px 14px}
+.lcars-readout{text-align:right;color:#000;font-size:.95rem;line-height:1;text-transform:uppercase;min-height:1em}
+.lcars-search input{width:100%;background:#000;color:var(--orange);border:0;border-radius:14px;
+padding:3px 10px;font:inherit;letter-spacing:inherit;text-transform:uppercase}
+.lcars-search input::placeholder{color:var(--muted)}
+.head{grid-column:2;grid-row:1;position:relative;display:flex;flex-direction:column;min-height:110px}
+.head::before{content:"";position:absolute;left:0;top:var(--bar);width:34px;height:34px;
+background:radial-gradient(circle at 100% 100%,transparent 33px,var(--orange) 34px)}
+.topbar,.botbar{display:flex;gap:var(--gap);height:var(--bar)}
+.seg{background:var(--orange)}.seg.grow{flex:1}.seg.lav{flex:0 0 100px;background:var(--lavender)}
+.seg.blu{flex:0 0 50px;background:var(--blue)}.seg.end{flex:0 0 28px;border-radius:0 15px 15px 0}
+.botbar{grid-column:2;grid-row:3;align-self:end;margin-left:var(--gap);height:auto;min-height:var(--bar)}
+/* page tabs sit level with the search box in the elbow */
+.head-row{flex:1;display:flex;align-items:flex-end;gap:16px;padding:8px 0 10px 52px}
+ul{list-style:none;margin:0;padding:0}
+/* user menu lives in the top orange bar; Log in / Log out sits in the lavender block */
+.topbar{position:relative;height:auto;min-height:var(--bar)}
+.lcars-user{display:flex;align-items:center;justify-content:flex-end;min-width:0;padding:0 14px 0 40px}
+.lcars-personal{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:0 16px;color:#000;font-size:.85rem;line-height:1.2;text-transform:uppercase}
+.lcars-personal li{white-space:nowrap}
+.lcars-personal a,.lcars-personal a.new,.lcars-personal a:visited{color:#000}.lcars-personal a:hover{color:#fff}
+.lcars-personal #pt-login,.lcars-personal #pt-login-2,.lcars-personal #pt-logout{position:absolute;top:0;bottom:0;
+right:calc(28px + 50px + 2 * var(--gap));width:100px;display:flex;align-items:center;justify-content:center}
+
+/* sidebar buttons: colours cycle automatically, edit the list at MediaWiki:Sidebar */
+.side{grid-column:1;grid-row:2/4;display:flex;flex-direction:column;gap:var(--gap);margin-top:var(--gap);min-height:0}
+.side-nav{overflow-y:auto;scrollbar-width:none}
+.side-nav ul{display:flex;flex-direction:column;gap:var(--gap);margin-bottom:var(--gap)}
+.side-nav li a{display:flex;align-items:flex-end;justify-content:flex-end;min-height:44px;padding:0 14px 6px;
+color:#000;text-decoration:none;text-transform:uppercase;font-size:1.05rem;background:var(--blue)}
+.side-nav li:nth-child(4n+2) a{background:var(--mauve)}
+.side-nav li:nth-child(4n+3) a{background:var(--yellow)}
+.side-nav li:nth-child(4n+4) a{background:var(--orange)}
+.side-nav .side-extra li a{background:var(--lavender);min-height:34px;font-size:.95rem}
+.side-nav li a:hover{filter:brightness(1.15)}
+.side-nav li a:focus-visible,.lcars-tabs a:focus-visible{outline:3px solid #fff;outline-offset:-3px}
+.side-fill{flex:1;min-height:40px;background:var(--blue);border-bottom-left-radius:40px}
+
+/* screen */
+.screen{grid-column:2;grid-row:2;min-width:0;min-height:0;overflow-y:auto;padding:14px 14px 20px 28px;
+scrollbar-width:thin;scrollbar-color:var(--orange) #000}
+.lcars-tabs{display:flex;flex-wrap:wrap;gap:var(--gap) 14px;font-size:.95rem;text-transform:uppercase}
+.lcars-tabs ul{display:flex;gap:var(--gap)}
+.lcars-tabs li a{display:block;padding:2px 14px;background:var(--lavender);color:#000;text-decoration:none;border-radius:0}
+.lcars-tabs li:first-child a{border-radius:12px 0 0 12px}
+.lcars-tabs li:last-child a{border-radius:0 12px 12px 0}
+.lcars-tabs li:only-child a{border-radius:12px}
+.tabs-ns li.selected a{background:var(--orange)}
+/* Read / History stay lavender, Edit is orange; no active-tab indicator */
+#ca-edit a,#ca-viewsource a{background:var(--orange)}
+#ca-delete a{background:var(--red);color:#fff}
+.lcars-tabs a:hover{filter:brightness(1.15)}
+
+/* footer lives inside the bottom orange bar */
+.botbar .lcars-footer{display:flex;flex-wrap:wrap;align-items:center;gap:0 18px;padding:3px 16px;color:#000;font-size:.8rem;text-transform:uppercase}
+.botbar .lcars-footer ul{display:contents}
+.botbar .lcars-footer a{color:#000;text-decoration:underline}
+.botbar .lcars-footer a:hover{color:#fff}
+
+/* wiki content */
+.mw-body-content{font-size:1.1rem;line-height:1.45;letter-spacing:.03em}
+#firstHeading,h1.firstHeading{font-size:2.2rem;font-weight:400;color:var(--blue);text-transform:uppercase;margin:0 0 14px}
+.mw-body-content h2{color:var(--orange);font-weight:400;font-size:1.7rem;text-transform:uppercase;border-bottom:3px solid var(--orange);margin:1.4em 0 .5em}
+.mw-body-content h3{color:var(--yellow);font-weight:400;font-size:1.4rem;text-transform:uppercase}
+.mw-body-content h4,.mw-body-content h5{color:var(--lavender);font-weight:400}
+.mw-editsection{font-size:.8rem;margin-left:12px;color:var(--muted)}
+/* section edit link sits at the right end of the heading line, not on a line of its own */
+.mw-heading{position:relative}
+.mw-heading>.mw-editsection{position:absolute;right:0;bottom:8px;margin:0}
+a{color:var(--blue);text-decoration:none}a:hover{color:#fff}
+a.new{color:var(--red)}a.external{color:var(--yellow)}
+.mw-body-content p,.mw-body-content li{font-family:"Arial Narrow","Helvetica Neue",sans-serif;letter-spacing:0;font-size:1.05rem;line-height:1.75}
+.mw-body-content ul{list-style:none;padding-left:0;margin:.4em 0}.mw-body-content ul ul{margin-left:14px}
+.mw-body-content ul>li{position:relative;padding-left:20px;margin:4px 0}
+.mw-body-content ul>li::before{content:"";position:absolute;left:0;top:.15em;bottom:.15em;width:7px;border-radius:2px;background:var(--bullet,var(--blue));box-shadow:0 0 0 1px var(--line);box-shadow:0 0 0 1px color-mix(in srgb,var(--bullet,var(--blue)) 50%,transparent)}
+.toc li,.catlinks li,.gallery li,.mw-body-content ul.gallery>li{padding-left:0}
+.toc li::before,.catlinks li::before,.gallery li::before{display:none}
+.mw-body-content ol{padding-left:1.6em}
+.wikitable{border-collapse:separate;border-spacing:14px;width:100%;background:none;border:0}
+.wikitable th{color:var(--yellow);text-align:left;font-weight:400;text-transform:uppercase}
+.wikitable td{background:var(--panel);padding:3px 10px;line-height:1.25;border:1px solid var(--line);border-radius:8px}
+.wikitable td:first-child{color:var(--accent,var(--orange))}
+/* table header cells: fact-card style, with a colored bar on the left */
+.wikitable th{background:var(--panel);border:1px solid var(--line);
+border:1px solid color-mix(in srgb,var(--accent,var(--orange)) 50%,transparent);
+border-left:12px solid var(--accent,var(--orange));border-radius:4px 14px 14px 4px;padding:3px 10px;font-size:.95rem}
+.thumbinner,.toc,#toc,.catlinks,.mw-message-box,.errorbox,.warningbox,.successbox,.infobox{background:var(--panel);border:1px solid var(--line);border-left:10px solid var(--orange);border-radius:4px 16px 16px 4px;padding:10px 14px}
+.thumbinner{border-left-color:var(--blue);min-width:0}.thumbcaption{font-size:.9rem;color:var(--muted)}
+.toc h2,#toc h2,.toctitle h2{font-size:1.1rem;border:0;margin:0 0 4px}.toc,#toc{display:inline-block}
+.catlinks{margin-top:24px;border-left-color:var(--lavender);font-size:.95rem}
+.errorbox,.mw-message-box-error{border-left-color:var(--red)}.warningbox,.mw-message-box-warning{border-left-color:var(--yellow)}
+pre,code{background:var(--panel);color:#ddddff;border:1px solid var(--line);border-radius:6px}pre{padding:10px;overflow:auto}
+hr{border:0;border-top:2px solid var(--blue)}
+img{max-width:100%;height:auto}
+
+/* Accent colour classes: add to a table, a header cell, or a wrapper <div> */
+.lcars-orange{--accent:var(--orange)}.lcars-blue{--accent:var(--blue)}.lcars-yellow{--accent:var(--yellow)}
+.lcars-mauve{--accent:var(--mauve)}.lcars-lavender{--accent:var(--lavender)}.lcars-red{--accent:var(--red)}
+div:is(.lcars-orange,.lcars-blue,.lcars-yellow,.lcars-mauve,.lcars-lavender,.lcars-red){--bullet:var(--accent)}
+
+/* "Retrieved from" as a small file-access line */
+.mw-body-content .printfooter,.mw-body-content .printfooter a{font-size:.55rem;line-height:1.3;color:var(--muted);letter-spacing:.03em}
+.mw-body-content .printfooter{margin-top:16px;text-transform:uppercase}
+.mw-body-content .printfooter a{text-transform:none}
+.mw-body-content .printfooter::before{content:"FILE ACCESS // ";color:var(--orange)}
+
+/* editing and forms */
+textarea,input[type=text],input[type=password],input[type=search],select{background:#000;color:var(--text);border:2px solid var(--orange);border-radius:8px;padding:4px 8px;font:inherit}
+textarea{width:100%;font-family:"Courier New",monospace;font-size:.95rem}
+input[type=submit],input[type=button],button,.oo-ui-buttonElement-button{background:var(--lavender);color:#000;border:0;border-radius:14px;padding:3px 16px;font:inherit;text-transform:uppercase;cursor:pointer}
+input[type=submit]:hover,button:hover{filter:brightness(1.15)}
+
+@media (max-width:720px){
+.frame{grid-template-columns:1fr;grid-template-rows:auto;height:auto;min-height:0;padding:10px}
+.elbow,.head,.side,.screen,.botbar{grid-column:1;grid-row:auto}
+.elbow{height:56px;border-top-left-radius:28px;justify-content:center}.lcars-readout{display:none}
+.elbow{min-height:0}.head{min-height:0}.head::before{display:none}.lcars-tabs ul{flex-wrap:wrap}.topbar{margin-top:var(--gap)}.lcars-user{padding:4px 10px}
+.head-row{padding:10px 0 0}
+.side{margin:10px 0 0}.side-nav ul{flex-direction:row;flex-wrap:wrap}.side-nav li{flex:1 1 40%}
+.side-fill{display:none}.screen{overflow:visible;padding:16px 0}.botbar{margin:0}
+.wikitable{display:block;overflow-x:auto}}
+
+/* ---------- Category pages: each entry is a table-like row with a colored bar ---------- */
+.mw-category{--bar:var(--blue)}
+#mw-subcategories .mw-category{--bar:var(--lavender)}   /* subcategories: closed (or no tree) */
+.mw-body-content .mw-category-group{break-inside:avoid;margin-bottom:6px}
+.mw-body-content .mw-category-group h3{font-size:.8rem;color:var(--muted);letter-spacing:.12em;margin:14px 0 4px;border:0}
+.mw-body-content .mw-category li{position:relative;display:block;margin:0;padding:6px 12px 6px 26px;
+background:var(--panel);border:1px solid var(--line);border:1px solid color-mix(in srgb,var(--bar) 50%,transparent);
+border-radius:4px 14px 14px 4px;font-family:"Antonio","Arial Narrow",sans-serif;font-size:1.25rem;letter-spacing:.04em;line-height:1.25}
+.mw-body-content .mw-category li::before{content:"";position:absolute;left:0;top:0;bottom:0;width:12px;
+border-radius:3px 0 0 3px;background:var(--bar);box-shadow:none}
+.mw-body-content .mw-category li a{font-size:1.25rem}
+/* CategoryTree states (only if the CategoryTree extension is installed): open = orange, empty = grey */
+.mw-body-content .mw-category li:has(.CategoryTreeToggle[data-ct-state="expanded"]){--bar:var(--orange)}
+.mw-body-content .mw-category li:has(.CategoryTreeEmptyBullet){--bar:var(--muted)}
+.CategoryTreeToggle{color:var(--muted);margin-right:4px}
+.mw-body-content .CategoryTreeChildren{margin:6px 0 0 6px}
+
+/* ---------- Images: left bar, like a collapsed database entry ---------- */
+.mw-body-content img.mw-file-element{box-sizing:content-box;max-width:calc(100% - 14px);
+border:1px solid var(--line);border:1px solid color-mix(in srgb,var(--accent,var(--blue)) 50%,transparent);
+border-left:12px solid var(--accent,var(--blue));border-radius:4px 0 0 4px}
+.thumbinner img.mw-file-element{box-sizing:border-box;max-width:100%;border:0;border-radius:0}
+
+/* Space between the outlined category cells (a gap, not padding) */
+.mw-body-content .mw-category-group ul{display:flex;flex-direction:column;gap:14px}
+
+/* ---------- Links as pill buttons ---------- */
+.mw-body-content a{display:inline-block;max-width:100%;padding:1px 12px;line-height:1.35;vertical-align:baseline;border-radius:999px;background:var(--blue);color:#000;
+text-decoration:none;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.mw-body-content a.external,.mw-body-content a[target="_blank"]{background:var(--yellow)}   /* external / new-tab links */
+.mw-body-content a.new{background:var(--mauve)}                                              /* pages that don't exist yet */
+.mw-body-content a:hover{color:#000;filter:brightness(1.15)}
+/* leave these as plain text links */
+.mw-body-content a.image,.mw-body-content .mw-editsection a,.mw-body-content .toc a,.mw-body-content .printfooter a,
+.mw-body-content h1 a,.mw-body-content h2 a,.mw-body-content h3 a,.mw-body-content h4 a{background:none;padding:0;border-radius:0;color:var(--blue)}
+.mw-body-content .mw-editsection a,.mw-body-content .printfooter a{color:var(--muted)}
+
+/* ---------- Category pages: solid pill buttons sized to the link text ---------- */
+.mw-body-content .mw-category-group ul{align-items:flex-start}
+.mw-body-content .mw-category li{padding:0;background:none;border:0;border-radius:0;font-size:inherit;line-height:1.25}
+.mw-body-content .mw-category li::before{display:none}
+.mw-body-content .mw-category li a:not(.CategoryTreeToggle){display:inline-block;max-width:100%;padding:4px 18px;
+border-radius:999px;background:var(--bar);color:#000;font-size:1.25rem;line-height:1.25;text-align:center}
+.mw-body-content .mw-category li a:not(.CategoryTreeToggle):hover{color:#000}
+
+/* ---------- Tables: wikitext paragraphs inside cells must not add their own margins/line height ---------- */
+.wikitable p{margin:0;padding:0;line-height:1.25;font-family:inherit;font-size:inherit;letter-spacing:inherit}
+.wikitable th,.wikitable td{line-height:1.25}
+
+/* no categories: hide the empty box */
+.catlinks-allhidden{display:none}
+
+/* ---------- Bottom category box: one line, plain text links ---------- */
+.mw-body-content .catlinks{line-height:1.4}
+.mw-body-content .catlinks ul{display:inline;margin:0;padding:0}
+.mw-body-content .catlinks li{display:inline;margin:0;padding:0;line-height:1.4;font-family:inherit}
+.mw-body-content .catlinks li+li::before{content:"|";display:inline;position:static;width:auto;height:auto;margin:0 8px;
+background:none;box-shadow:none;border-radius:0;color:var(--muted)}
+.mw-body-content .catlinks a{background:none;padding:0;border-radius:0;color:var(--blue);filter:none}
+.mw-body-content .catlinks a:hover{color:#fff;filter:none}
+
+/* ---------- Images: left bar on every content image (class="lcars-..." changes its color) ---------- */
+.mw-body-content img{box-sizing:content-box;max-width:calc(100% - 14px);
+border:1px solid var(--line);border:1px solid color-mix(in srgb,var(--accent,var(--blue)) 50%,transparent);
+border-left:12px solid var(--accent,var(--blue));border-radius:4px 0 0 4px}
+.mw-body-content .thumbinner img{box-sizing:border-box;max-width:100%;border:0;border-radius:0}
+
+/* ---------- Linked images: no pill, the image keeps its own bar ---------- */
+/* MediaWiki leaves off class="image" when a link is set, so match any link that contains an image. */
+.mw-body-content a:has(img),
+.mw-body-content a.external:has(img),
+.mw-body-content a.new:has(img),
+.mw-body-content a[target="_blank"]:has(img){
+  display:inline-block;padding:0;border-radius:0;background:none;line-height:0;color:inherit;filter:none}
+.mw-body-content a:has(img):hover{filter:none}
+.mw-body-content a:has(img):hover img{filter:brightness(1.15)}
+
+/* ---------- Edit page: WikiEditor toolbar in LCARS colours ---------- */
+.mw-body-content .wikiEditor-ui a:not(.oo-ui-buttonElement-button){display:inline;max-width:none;padding:0;border-radius:0;background:none;line-height:inherit;filter:none}
+.mw-body-content .wikiEditor-ui a:hover{filter:none}
+.mw-body-content .wikiEditor-ui a.oo-ui-buttonElement-button{display:inline-block;max-width:none;background:none;line-height:inherit}
+.mw-body-content .wikiEditor-ui{border:0}
+.mw-body-content .wikiEditor-ui-top{border:0}
+.mw-body-content .wikiEditor-ui-toolbar{background:#000;border:0;border-top:6px solid var(--orange);border-radius:0;
+  font-family:"Antonio","Arial Narrow",sans-serif;letter-spacing:.05em;text-transform:uppercase}
+.mw-body-content .wikiEditor-ui-toolbar .group,.mw-body-content .wikiEditor-ui-toolbar .section-secondary .group{border-color:#22222a}
+.mw-body-content .wikiEditor-ui-toolbar .oo-ui-indicatorElement-indicator{filter:invert(1)}
+/* toolbar buttons as labelled pills (labels added by lcars.js); colour by group */
+.mw-body-content .wikiEditor-ui-toolbar .group{height:auto;min-height:40px;flex-wrap:wrap;gap:4px;padding:5px 8px}
+.mw-body-content .wikiEditor-ui-toolbar .oo-ui-iconElement-icon{filter:invert(1) brightness(.9)}
+.mw-body-content .wikiEditor-ui-toolbar .tool{margin:0}
+.mw-body-content .wikiEditor-ui-toolbar .lcars-texttool>.oo-ui-buttonElement-button,
+.mw-body-content .wikiEditor-ui-toolbar .oo-ui-toggleButtonWidget>.oo-ui-buttonElement-button{
+  display:inline-flex;align-items:center;min-width:0;min-height:0;height:26px;margin:0;padding:0 12px!important;border:0;border-radius:999px!important;
+  background:var(--pill,var(--lavender));color:#000;font-family:"Antonio","Arial Narrow",sans-serif;font-size:.85rem;font-weight:400;
+  letter-spacing:.05em;text-transform:uppercase;line-height:1}
+.mw-body-content .wikiEditor-ui-toolbar .lcars-texttool .oo-ui-iconElement-icon{display:none}
+.mw-body-content .wikiEditor-ui-toolbar .lcars-texttool .oo-ui-labelElement-label,
+.mw-body-content .wikiEditor-ui-toolbar .oo-ui-toggleButtonWidget .oo-ui-labelElement-label{color:#000;margin:0;padding:0;
+  position:static;display:inline;width:auto;height:auto;clip:auto;clip-path:none;overflow:visible;white-space:nowrap}
+.mw-body-content .wikiEditor-ui-toolbar .oo-ui-toggleButtonWidget .oo-ui-iconElement-icon{filter:none;position:static;width:16px;height:16px;min-width:16px;min-height:16px;margin-right:6px;background-size:contain}
+.mw-body-content .wikiEditor-ui-toolbar .lcars-texttool>.oo-ui-buttonElement-button:hover,
+.mw-body-content .wikiEditor-ui-toolbar .oo-ui-toggleButtonWidget>.oo-ui-buttonElement-button:hover{filter:brightness(1.15)}
+.mw-body-content .wikiEditor-ui-toolbar .oo-ui-toggleWidget-on>.oo-ui-buttonElement-button{--pill:var(--orange)}
+.mw-body-content .wikiEditor-ui-toolbar .group-format{--pill:var(--orange)}
+.mw-body-content .wikiEditor-ui-toolbar .group-insert{--pill:var(--lavender)}
+.mw-body-content .wikiEditor-ui-toolbar .group-size{--pill:var(--yellow)}
+.mw-body-content .wikiEditor-ui-toolbar .group-default,.mw-body-content .wikiEditor-ui-toolbar .group-search{--pill:var(--blue)}
+/* Heading menu (Advanced panel) */
+.mw-body-content .wikiEditor-ui-toolbar .tool-select{border:0;margin:0}
+.mw-body-content .wikiEditor-ui-toolbar .tool-select .label{display:inline-flex;align-items:center;height:26px;padding:0 26px 0 12px;
+  background-color:#000;background-position:right 8px center;border:2px solid var(--orange);border-radius:999px;color:var(--text);
+  font-family:"Antonio","Arial Narrow",sans-serif;font-size:.85rem;letter-spacing:.05em;text-transform:uppercase;line-height:1;filter:none}
+.mw-body-content .wikiEditor-ui-toolbar .tool-select .label,.mw-body-content .wikiEditor-ui-toolbar .tool-select .label:visited,.mw-body-content .wikiEditor-ui-toolbar .tool-select .label.skin-invert{filter:none;color:var(--text)!important}
+.mw-body-content .wikiEditor-ui-toolbar .tool-select .menu .options{background:#111115;border:2px solid var(--orange);border-radius:10px}
+.mw-body-content .wikiEditor-ui-toolbar .tool-select .menu .options .option{display:block;padding:4px 12px;color:var(--text)}
+.mw-body-content .wikiEditor-ui-toolbar .tool-select .menu .options .option:hover{background:var(--lavender);color:#000}
+.mw-body-content .ext-WikiEditor-ResizingDragBar{background:#111115;border-color:#22222a}
+/* ---------- Edit page: summary and save box ---------- */
+.mw-body-content .editOptions{background:#111115;color:var(--text);border:1px solid var(--line);border-top:6px solid var(--orange);
+  border-radius:0 0 18px 18px;margin-top:0;padding:12px 18px 16px}
+.mw-body-content .editOptions .oo-ui-fieldLayout-header label{color:var(--orange);font-family:"Antonio","Arial Narrow",sans-serif;text-transform:uppercase}
+.mw-body-content .editOptions .oo-ui-textInputWidget input,.mw-body-content .editOptions input[type=text]{background:#000;color:var(--text);
+  border:2px solid var(--orange);border-radius:12px;box-shadow:none}
+.mw-body-content .editOptions .oo-ui-textInputWidget input:focus{border-color:var(--lavender);box-shadow:none;outline:0}
+.mw-body-content .editOptions label,.mw-body-content #editpage-copywarn{color:var(--text)}
+.mw-body-content #editpage-copywarn{font-size:.9rem;color:var(--muted)}
+.mw-body-content .editOptions strong,.mw-body-content .editOptions b{color:var(--yellow)}
+/* checkboxes */
+.mw-body-content .editOptions .oo-ui-checkboxInputWidget [type=checkbox]+span{background:#000;border-color:var(--lavender);border-radius:6px}
+.mw-body-content .editOptions .oo-ui-checkboxInputWidget [type=checkbox]:checked+span{background-color:var(--lavender);border-color:var(--lavender)}
+.mw-body-content .editOptions .oo-ui-checkboxInputWidget [type=checkbox]:checked+span::before{filter:invert(1)}
+/* Save (orange), Preview / Show changes (lavender), Cancel (mauve) as LCARS pills */
+.mw-body-content .editButtons .oo-ui-buttonElement-framed>.oo-ui-buttonElement-button,.mw-body-content .editButtons #mw-editform-cancel .oo-ui-buttonElement-button{
+  min-height:0;padding:4px 18px;border:0;border-radius:999px;background:var(--lavender);color:#000;box-shadow:none;
+  font-family:"Antonio","Arial Narrow",sans-serif;font-weight:400;letter-spacing:.06em;text-transform:uppercase}
+.mw-body-content .editButtons #wpSaveWidget>.oo-ui-buttonElement-button{background:var(--orange);color:#000}
+.mw-body-content .editButtons #mw-editform-cancel .oo-ui-buttonElement-button{background:var(--mauve);color:#000}
+.mw-body-content .editButtons .oo-ui-buttonElement-button .oo-ui-labelElement-label{color:#000}
+.mw-body-content .editButtons .oo-ui-buttonElement-button:hover{filter:brightness(1.15);background-image:none}
+.mw-body-content .editButtons .oo-ui-buttonElement-button:focus{box-shadow:0 0 0 2px #fff}
+.mw-body-content .editButtons .mw-editButtons-pipe-separator{color:var(--muted)}
+/* below the save box */
+.mw-body-content .templatesUsed,.mw-body-content .limitreport,.mw-body-content .hiddencats{color:var(--muted)}
+/* Advanced / Special characters / Help: lavender pills */
+.mw-body-content .wikiEditor-ui-toolbar .tabs{margin:0 6px}
+.mw-body-content .wikiEditor-ui-toolbar .tabs{display:flex;flex-wrap:wrap;align-items:center;gap:4px 0;padding-top:5px;height:auto;max-width:100%}
+.mw-body-content .wikiEditor-ui-toolbar .tabs span.tab{display:flex;align-items:center;height:100%;margin:0 2px;line-height:1}
+.mw-body-content .wikiEditor-ui-toolbar .tabs span.tab a,.mw-body-content .wikiEditor-ui-toolbar .tabs span.tab a:visited{
+  display:flex;align-items:center;height:26px;min-height:0;margin:0;padding:0 14px 0 22px;border-radius:999px;background-color:var(--lavender);color:#000;line-height:1;white-space:nowrap;
+  font-size:.85rem;letter-spacing:.05em}
+.mw-body-content .wikiEditor-ui-toolbar .tabs span.tab a.current,.mw-body-content .wikiEditor-ui-toolbar .tabs span.tab a.current:visited{background-color:var(--orange);color:#000}
+.mw-body-content .wikiEditor-ui-toolbar .tabs span.tab a::before{left:4px;height:100%}
+/* the panels that open below (Advanced, Special characters, Help) */
+.mw-body-content .wikiEditor-ui-toolbar .sections{background:#000}
+.mw-body-content .wikiEditor-ui-toolbar .sections .section{background:#111115;border-top:1px solid #22222a;color:var(--text)}
+.mw-body-content .wikiEditor-ui-toolbar .group .label{color:var(--muted)}
+.mw-body-content .wikiEditor-ui-toolbar .booklet>.index>div{color:var(--blue);background:none}
+.mw-body-content .wikiEditor-ui-toolbar .booklet>.index>.current{background:var(--orange);color:#000}
+.mw-body-content .wikiEditor-ui-toolbar .page-characters div span{border-color:#22222a;color:var(--text);background:#000}
+.mw-body-content .wikiEditor-ui-toolbar .page-characters div span:hover{background:var(--lavender);color:#000}
+.mw-body-content .wikiEditor-ui-toolbar .page-table td,.mw-body-content .wikiEditor-ui-toolbar .page-table th{border-color:#22222a;color:var(--text)}
+.mw-body-content .wikiEditor-ui-toolbar .page-table tr:hover td{background:#22222a}
+.mw-body-content .wikiEditor-ui-toolbar .oo-ui-popupWidget-popup,.mw-body-content .wikiEditor-ui-toolbar .oo-ui-menuSelectWidget{background:#111115;border-color:var(--orange)}
+.mw-body-content .wikiEditor-ui-toolbar .oo-ui-menuOptionWidget{color:var(--text)}
+.mw-body-content .wikiEditor-ui-toolbar .oo-ui-menuOptionWidget.oo-ui-optionWidget-highlighted{background:var(--lavender);color:#000}
+/* text box */
+.mw-body-content .wikiEditor-ui .wikiEditor-ui-view,.mw-body-content .wikiEditor-ui .wikiEditor-ui-top,.mw-body-content .wikiEditor-ui .wikiEditor-ui-bottom{border:0!important}
+.mw-body-content .ext-WikiEditor-realtimepreview-preview{border-color:#22222a}
+.mw-body-content .wikiEditor-ui textarea,.mw-body-content #wpTextbox1{background:#000;color:var(--text);border:2px solid var(--line);border-left:12px solid var(--orange);border-radius:4px 0 0 4px}
+/* MsUpload drop zone and file list */
+.mw-body-content #msupload-div{background:#000;border:0}
+.mw-body-content #msupload-dropzone{background:#000;border:2px dashed var(--lavender);border-radius:14px;color:var(--lavender);
+  font-family:"Antonio","Arial Narrow",sans-serif;text-transform:uppercase;letter-spacing:.08em;margin:4px 0}
+.mw-body-content #msupload-dropzone.drop-over{background:#111115;border-color:var(--orange);color:var(--orange)}
+.mw-body-content #msupload-list li{color:var(--text)}
+.mw-body-content #msupload-bottom a{display:inline-block;margin:4px 6px 4px 0}
+/* notices and the save box keep dark text on their light backgrounds */
+/* notices (logged-out warning, preview notice, errors): dark LCARS panels on every MediaWiki version */
+.mw-body-content .cdx-message,.mw-body-content .mw-message-box{background:var(--panel);color:var(--text);border:1px solid var(--line);
+  border-left:10px solid var(--blue);border-radius:4px 16px 16px 4px;padding:10px 14px}
+.mw-body-content .cdx-message--warning,.mw-body-content .mw-message-box-warning{border-left-color:var(--yellow)}
+.mw-body-content .cdx-message--error,.mw-body-content .mw-message-box-error{border-left-color:var(--red)}
+.mw-body-content .cdx-message--success,.mw-body-content .mw-message-box-success{border-left-color:#66cc99}
+.mw-body-content .cdx-message strong,.mw-body-content .cdx-message b,.mw-body-content .mw-message-box strong,.mw-body-content .mw-message-box b{color:var(--yellow)}
+.mw-body-content .cdx-message__icon,.mw-body-content .cdx-message .cdx-message__icon--vue{filter:invert(1) brightness(.85)}
+
+/* ==========================================================================
+   FORMS AND SPECIAL PAGES
+   Dark LCARS versions of MediaWiki's standard controls (OOUI and Codex):
+   text boxes, drop-downs, buttons, tabs, check boxes, menus, sortable tables.
+   Used by Preferences, Log in, Search, Upload, Recent changes, History and the
+   other special pages. Every rule starts with .skin-lcars, so nothing here can
+   affect another skin.
+   ========================================================================== */
+
+/* ---------- text boxes and drop-downs ---------- */
+.skin-lcars .oo-ui-textInputWidget .oo-ui-inputWidget-input,
+.skin-lcars .oo-ui-dropdownWidget-handle,
+.skin-lcars .oo-ui-tagMultiselectWidget-handle,
+.skin-lcars .cdx-text-input__input,
+.skin-lcars .cdx-select,
+.skin-lcars .cdx-search-input__input-wrapper .cdx-text-input__input,
+.skin-lcars .mw-body-content input[type=text],.skin-lcars .mw-body-content input[type=password],
+.skin-lcars .mw-body-content input[type=email],.skin-lcars .mw-body-content input[type=search],
+.skin-lcars .mw-body-content input[type=number],.skin-lcars .mw-body-content input[type=date],
+.skin-lcars .mw-body-content input[type=url],.skin-lcars .mw-body-content input:not([type]),.skin-lcars .mw-body-content select,
+.skin-lcars .mw-widget-dateInputWidget-handle,
+.skin-lcars .mw-body-content textarea{
+  background:#000!important;color:var(--text)!important;border:2px solid var(--line)!important;border-radius:10px!important;box-shadow:none!important}
+.skin-lcars .oo-ui-textInputWidget .oo-ui-inputWidget-input:focus,
+.skin-lcars .cdx-text-input__input:focus,.skin-lcars .cdx-select:focus,
+.skin-lcars .mw-body-content input:focus,.skin-lcars .mw-body-content select:focus,.skin-lcars .mw-body-content textarea:focus,
+.skin-lcars .oo-ui-dropdownWidget.oo-ui-widget-enabled .oo-ui-dropdownWidget-handle:focus{
+  border-color:var(--orange)!important;outline:0}
+.skin-lcars .oo-ui-inputWidget-input::placeholder,.skin-lcars .cdx-text-input__input::placeholder{color:var(--muted)}
+/* disabled and read-only fields */
+.skin-lcars .oo-ui-widget-disabled .oo-ui-inputWidget-input,.skin-lcars .oo-ui-widget-disabled .oo-ui-dropdownWidget-handle,
+.skin-lcars .oo-ui-textInputWidget .oo-ui-inputWidget-input[readonly],.skin-lcars .cdx-text-input__input:disabled{
+  background:#111115!important;color:var(--muted)!important;border-color:#22222a!important}
+/* icons and arrows inside fields: light on dark */
+.skin-lcars .oo-ui-textInputWidget .oo-ui-iconElement-icon,.skin-lcars .oo-ui-dropdownWidget-handle .oo-ui-indicatorElement-indicator,
+.skin-lcars .oo-ui-dropdownWidget-handle .oo-ui-iconElement-icon,.skin-lcars .oo-ui-textInputWidget .oo-ui-indicatorElement-indicator,
+.skin-lcars .oo-ui-searchWidget .oo-ui-iconElement-icon,.skin-lcars .cdx-text-input__icon,.skin-lcars .cdx-select-vue__indicator,
+.skin-lcars .cdx-search-input .cdx-icon{filter:invert(1) brightness(.85)}
+.skin-lcars .oo-ui-dropdownWidget-handle .oo-ui-labelElement-label{color:var(--text)}
+.skin-lcars select.cdx-select{background-image:none!important;padding-right:10px}
+
+/* ---------- drop-down lists, menus and pop-ups ---------- */
+.skin-lcars .oo-ui-menuSelectWidget,.skin-lcars .oo-ui-popupWidget-popup,.skin-lcars .cdx-menu,
+.skin-lcars .mw-rcfilters-ui-filterWrapperWidget-menuSelectWidget,.skin-lcars .oo-ui-floatingMenuSelectWidget{
+  background:#111115!important;color:var(--text)!important;border:2px solid var(--orange)!important;border-radius:10px;box-shadow:0 4px 14px rgba(0,0,0,.6)!important}
+.skin-lcars .oo-ui-popupWidget-anchor::before,.skin-lcars .oo-ui-popupWidget-anchor::after{border-bottom-color:var(--orange)!important}
+.skin-lcars .oo-ui-menuOptionWidget,.skin-lcars .oo-ui-optionWidget,.skin-lcars .cdx-menu-item{color:var(--text)!important;background:transparent}
+.skin-lcars .oo-ui-menuOptionWidget.oo-ui-optionWidget-highlighted,.skin-lcars .oo-ui-menuOptionWidget.oo-ui-optionWidget-selected,
+.skin-lcars .cdx-menu-item--highlighted,.skin-lcars .cdx-menu-item--selected{background:var(--lavender)!important;color:#000!important}
+.skin-lcars .oo-ui-menuSectionOptionWidget{color:var(--orange)!important}
+.skin-lcars .oo-ui-popupWidget-head,.skin-lcars .oo-ui-popupWidget-footer{background:transparent}
+.skin-lcars .oo-ui-popupWidget .oo-ui-iconElement-icon,.skin-lcars .oo-ui-menuOptionWidget .oo-ui-iconElement-icon{filter:invert(1) brightness(.85)}
+.skin-lcars .oo-ui-menuOptionWidget.oo-ui-optionWidget-highlighted .oo-ui-iconElement-icon{filter:none}
+
+/* ---------- buttons: lavender pills; main action orange; dangerous action red ---------- */
+.skin-lcars .oo-ui-buttonElement-framed>.oo-ui-buttonElement-button,
+.skin-lcars .cdx-button:not(.cdx-button--weight-quiet),
+.skin-lcars .mw-body-content input[type=submit],.skin-lcars .mw-body-content input[type=button],
+.skin-lcars .mw-body-content button.mw-ui-button,.skin-lcars .mw-body-content .mw-ui-button{
+  background:var(--lavender)!important;color:#000!important;border:0!important;border-radius:999px!important;box-shadow:none!important;
+  font-family:"Antonio","Arial Narrow",sans-serif;font-weight:400;letter-spacing:.06em;text-transform:uppercase}
+.skin-lcars .oo-ui-buttonElement-framed>.oo-ui-buttonElement-button .oo-ui-labelElement-label,
+.skin-lcars .cdx-button:not(.cdx-button--weight-quiet) .cdx-button__label{color:#000!important}
+.skin-lcars .oo-ui-flaggedElement-primary.oo-ui-flaggedElement-progressive>.oo-ui-buttonElement-button,
+.skin-lcars .cdx-button--action-progressive.cdx-button--weight-primary,
+.skin-lcars .mw-htmlform-submit-buttons .oo-ui-flaggedElement-progressive>.oo-ui-buttonElement-button{background:var(--orange)!important}
+.skin-lcars .oo-ui-flaggedElement-destructive>.oo-ui-buttonElement-button,
+.skin-lcars .cdx-button--action-destructive{background:var(--mauve)!important}
+.skin-lcars .oo-ui-buttonElement-framed>.oo-ui-buttonElement-button:hover,
+.skin-lcars .cdx-button:not(.cdx-button--weight-quiet):hover,.skin-lcars .mw-body-content input[type=submit]:hover{filter:brightness(1.15)}
+.skin-lcars .oo-ui-buttonElement-framed>.oo-ui-buttonElement-button:focus,.skin-lcars .cdx-button:focus-visible{box-shadow:0 0 0 2px #fff!important}
+/* disabled buttons (for example Save before anything has changed) */
+.skin-lcars .oo-ui-widget-disabled.oo-ui-buttonElement-framed>.oo-ui-buttonElement-button,
+.skin-lcars .cdx-button:disabled,.skin-lcars .mw-body-content input[type=submit]:disabled{
+  background:#22222a!important;color:var(--muted)!important;filter:none}
+.skin-lcars .oo-ui-widget-disabled.oo-ui-buttonElement-framed>.oo-ui-buttonElement-button .oo-ui-labelElement-label{color:var(--muted)!important}
+/* icons in buttons stay dark on the coloured pill */
+.skin-lcars .oo-ui-buttonElement-framed .oo-ui-iconElement-icon,.skin-lcars .oo-ui-buttonElement-framed .oo-ui-indicatorElement-indicator{filter:none}
+/* quiet (frameless) buttons outside the editor: light icons on black */
+.skin-lcars .mw-body-content .oo-ui-buttonElement-frameless:not(.tool) .oo-ui-iconElement-icon{filter:invert(1) brightness(.85)}
+.skin-lcars .mw-body-content .oo-ui-buttonElement-frameless:not(.tool)>.oo-ui-buttonElement-button{color:var(--blue)}
+.skin-lcars .mw-body-content .oo-ui-buttonElement-frameless:not(.tool)>.oo-ui-buttonElement-button:hover{background:#22222a}
+
+/* ---------- check boxes and radio buttons ---------- */
+.skin-lcars .oo-ui-checkboxInputWidget [type=checkbox]+span,.skin-lcars .oo-ui-radioInputWidget [type=radio]+span,
+.skin-lcars .cdx-checkbox__icon,.skin-lcars .cdx-radio__icon{background-color:#000!important;border-color:var(--lavender)!important}
+.skin-lcars .oo-ui-checkboxInputWidget [type=checkbox]:checked+span,.skin-lcars .cdx-checkbox__input:checked+.cdx-checkbox__icon{
+  background-color:var(--lavender)!important;border-color:var(--lavender)!important}
+.skin-lcars .oo-ui-checkboxInputWidget [type=checkbox]:checked+span::before{filter:invert(1)}
+.skin-lcars .oo-ui-radioInputWidget [type=radio]:checked+span,.skin-lcars .cdx-radio__input:checked+.cdx-radio__icon{border-color:var(--orange)!important;border-width:6px!important}
+.skin-lcars .oo-ui-radioInputWidget [type=radio]:checked+span::before{display:none}
+.skin-lcars .oo-ui-widget-disabled .oo-ui-checkboxInputWidget [type=checkbox]+span,.skin-lcars .oo-ui-checkboxInputWidget.oo-ui-widget-disabled [type=checkbox]+span{background-color:#22222a!important;border-color:#22222a!important}
+/* on/off switches */
+.skin-lcars .oo-ui-toggleSwitchWidget{background:#000;border-color:var(--lavender)}
+.skin-lcars .oo-ui-toggleSwitchWidget.oo-ui-toggleWidget-on{background:var(--lavender)}
+
+/* ---------- tabs (Preferences, Upload, and others): LCARS pills ---------- */
+.skin-lcars .oo-ui-tabSelectWidget,.skin-lcars .oo-ui-tabSelectWidget-framed{background:transparent!important;border:0!important;
+  display:flex;flex-wrap:wrap;gap:4px;padding:0 0 8px;box-shadow:none!important}
+.skin-lcars .oo-ui-tabOptionWidget,.skin-lcars .oo-ui-tabSelectWidget-framed .oo-ui-tabOptionWidget{
+  background:var(--lavender)!important;color:#000!important;border:0!important;border-radius:0;margin:0!important;padding:4px 16px!important;
+  font-family:"Antonio","Arial Narrow",sans-serif;letter-spacing:.05em;text-transform:uppercase;box-shadow:none!important}
+.skin-lcars .oo-ui-tabOptionWidget:first-child{border-radius:14px 0 0 14px}
+.skin-lcars .oo-ui-tabOptionWidget:last-child{border-radius:0 14px 14px 0}
+.skin-lcars .oo-ui-tabOptionWidget.oo-ui-optionWidget-selected{background:var(--orange)!important;color:#000!important}
+.skin-lcars .oo-ui-tabOptionWidget:hover{filter:brightness(1.15)}
+/* no "selected" underline: the orange colour is the only indicator */
+.skin-lcars .oo-ui-tabOptionWidget::after,.skin-lcars .oo-ui-tabOptionWidget::before,
+.skin-lcars .oo-ui-tabOptionWidget .oo-ui-labelElement-label::after{display:none!important;content:none!important}
+.skin-lcars .oo-ui-tabOptionWidget.oo-ui-optionWidget-selected,.skin-lcars .oo-ui-tabOptionWidget:focus{box-shadow:none!important;outline:0}
+.skin-lcars .oo-ui-tabOptionWidget .oo-ui-labelElement-label{color:#000;border:0!important;text-decoration:none}
+.skin-lcars .oo-ui-panelLayout-framed,.skin-lcars .oo-ui-indexLayout-stackLayout>.oo-ui-panelLayout,
+.skin-lcars .mw-prefs-tabs .oo-ui-panelLayout,.skin-lcars .oo-ui-panelLayout-padded{background:transparent!important;border-color:var(--line)!important}
+.skin-lcars .mw-prefs-tabs-wrapper.oo-ui-panelLayout-framed,.skin-lcars .mw-prefs-tabs-wrapper{background:transparent!important;border:0!important;box-shadow:none!important}
+
+/* ---------- Preferences ---------- */
+.skin-lcars .mw-prefs-search,.skin-lcars .mw-prefs-search .oo-ui-searchWidget{background:transparent}
+.skin-lcars .mw-htmlform-ooui .oo-ui-fieldsetLayout>.oo-ui-labelElement-label,
+.skin-lcars .mw-prefs-fieldset-wrapper legend,.skin-lcars .mw-htmlform-ooui .oo-ui-fieldsetLayout>legend .oo-ui-labelElement-label{
+  color:var(--orange)!important;font-family:"Antonio","Arial Narrow",sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.05em}
+.skin-lcars .oo-ui-fieldLayout .oo-ui-fieldLayout-header .oo-ui-labelElement-label,.skin-lcars .oo-ui-fieldLayout-header label{color:var(--text)}
+.skin-lcars .oo-ui-fieldLayout-help .oo-ui-iconElement-icon{filter:invert(1) brightness(.85)}
+.skin-lcars .oo-ui-fieldLayout-messages,.skin-lcars .oo-ui-inline-help,.skin-lcars .htmlform-tip,.skin-lcars .mw-htmlform-help{color:var(--muted)!important}
+.skin-lcars #mw-input-wpemailauthentication,.skin-lcars .oo-ui-labelWidget{background:transparent!important;color:var(--text)}
+/* the Save bar that sticks to the bottom of the Preferences page */
+.skin-lcars .mw-htmlform-submit-buttons{background:transparent!important;box-shadow:none!important}
+.skin-lcars.mw-special-Preferences .mw-htmlform-submit-buttons,.skin-lcars .mw-prefs-buttons{
+  background:#111115!important;border-top:6px solid var(--orange)!important;border-radius:0 0 18px 18px;box-shadow:none!important;padding:10px 16px!important;box-sizing:border-box;max-width:100%}
+.skin-lcars.mw-special-Preferences .mw-htmlform-submit-buttons.is-sticky,.skin-lcars .mw-prefs-buttons.is-sticky{box-shadow:0 -4px 12px rgba(0,0,0,.7)!important}
+
+/* ---------- Recent changes and Watchlist filters ---------- */
+.skin-lcars .mw-rcfilters-ui-filterTagMultiselectWidget,.skin-lcars .mw-rcfilters-ui-filterTagMultiselectWidget .oo-ui-tagMultiselectWidget-handle,
+.skin-lcars .mw-rcfilters-ui-filterTagMultiselectWidget-wrapper,.skin-lcars .mw-rcfilters-ui-filterTagMultiselectWidget-views,
+.skin-lcars .oo-ui-draggableGroupElement,.skin-lcars .mw-rcfilters-ui-table,.skin-lcars .mw-rcfilters-ui-cell{
+  background:#111115!important;border-color:var(--line)!important;color:var(--text)}
+.skin-lcars .mw-rcfilters-ui-filterTagMultiselectWidget-wrapper-top-title,.skin-lcars .mw-rcfilters-ui-filterTagMultiselectWidget-wrapper-top-queryName{color:var(--orange)}
+.skin-lcars .oo-ui-tagItemWidget,.skin-lcars .mw-rcfilters-ui-tagItemWidget{background:var(--lavender)!important;color:#000!important;border:0!important;border-radius:999px!important}
+.skin-lcars .oo-ui-tagItemWidget .oo-ui-labelElement-label{color:#000}
+.skin-lcars .mw-rcfilters-ui-tagItemWidget-highlight,.skin-lcars .oo-ui-tagItemWidget .oo-ui-buttonElement-button{filter:none}
+.skin-lcars .mw-rcfilters-ui-filterMenuHeaderWidget,.skin-lcars .mw-rcfilters-ui-filterMenuSectionOptionWidget,
+.skin-lcars .mw-rcfilters-ui-menuSelectWidget-footer,.skin-lcars .mw-rcfilters-ui-filterMenuOptionWidget{background:transparent!important;color:var(--text)!important}
+.skin-lcars .mw-rcfilters-ui-itemMenuOptionWidget-label-title{color:var(--text)}
+.skin-lcars .mw-rcfilters-ui-itemMenuOptionWidget-label-desc{color:var(--muted)}
+.skin-lcars .mw-rcfilters-ui-changesListWrapperWidget-previousChangesIndicator{border-color:var(--orange)}
+.skin-lcars .mw-rcfilters-ui-highlights,.skin-lcars .mw-rcfilters-ui-markSeenButtonWidget{background:transparent}
+
+/* ---------- boxes and legends on special pages ---------- */
+.skin-lcars .mw-changeslist-legend,.skin-lcars .mw-specialpages-notes,.skin-lcars .mw-search-profile-tabs,
+.skin-lcars .mw-search-results-info,.skin-lcars fieldset,.skin-lcars .mw-htmlform-ooui-wrapper.oo-ui-panelLayout-framed,
+.skin-lcars .mw-search-form-wrapper,.skin-lcars #mw-search-top-table{
+  background:#111115!important;color:var(--text);border:1px solid var(--line)!important;border-radius:4px 14px 14px 4px}
+/* search: Content pages / Multimedia / Everything / Advanced as pills, current one orange */
+.skin-lcars .search-types ul{display:flex;flex-wrap:wrap;gap:4px}
+.skin-lcars .search-types li{list-style:none;margin:0;padding:0}
+.skin-lcars .search-types li::before{display:none!important}
+.skin-lcars .mw-body-content .search-types a{background:var(--lavender);color:#000!important}
+.skin-lcars .mw-body-content .search-types li.current a{background:var(--orange);color:#000!important;font-weight:400}
+.skin-lcars .searchresult,.skin-lcars .mw-search-result-data{color:var(--text)}
+.skin-lcars .searchmatch{color:var(--yellow);font-weight:400;background:none}
+/* page history: the rows chosen for comparison */
+.skin-lcars #pagehistory li.selected,.skin-lcars .mw-contributions-list li.selected{background:rgba(204,153,204,.15)!important;outline:0;border-radius:6px}
+/* side-by-side differences */
+.skin-lcars .diff,.skin-lcars .diff td{background:transparent;color:var(--text)}
+.skin-lcars .diff-addedline{border-color:#66cc99!important}.skin-lcars .diff-deletedline{border-color:var(--yellow)!important}
+.skin-lcars .diff-addedline .diffchange,.skin-lcars .diff-deletedline .diffchange{background:rgba(255,204,102,.25)!important;color:#fff}
+.skin-lcars .diff-context{background:#111115!important;color:var(--muted)!important;border-color:var(--line)!important}
+.skin-lcars .diff-marker::before,.skin-lcars .diff-lineno{color:var(--orange)}
+
+/* ---------- sortable and list tables on special pages (Files, Versions…) ---------- */
+.skin-lcars .mw-datatable,.skin-lcars table.TablePager,.skin-lcars table.filehistory,.skin-lcars table.wikitable{background:transparent;color:var(--text)}
+.skin-lcars .mw-datatable th,.skin-lcars table.TablePager th,.skin-lcars table.filehistory th,.skin-lcars table.mw_metadata th{background:#111115!important;color:var(--yellow)!important;border-color:var(--line)!important;font-weight:400}
+.skin-lcars .mw-datatable td,.skin-lcars table.TablePager td,.skin-lcars table.filehistory td,.skin-lcars table.mw_metadata td{background:#000!important;color:var(--text);border-color:var(--line)!important}
+.skin-lcars .mw-datatable tr:hover td{background:#111115!important}
+.skin-lcars table.filehistory tr.filehistory-selected td{background:rgba(204,153,204,.15)!important}
+
+/* ---------- Log in and Create account ---------- */
+.skin-lcars .mw-ui-container,.skin-lcars #userloginForm,.skin-lcars .mw-createacct-benefits-container{color:var(--text)}
+.skin-lcars #userloginForm label,.skin-lcars .mw-htmlform label,.skin-lcars .cdx-label__label__text,.skin-lcars .cdx-field__label{color:var(--text)!important}
+.skin-lcars .cdx-label__description,.skin-lcars .cdx-field__help-text{color:var(--muted)!important}
+.skin-lcars .mw-number-text h3{color:var(--orange)}
+.skin-lcars .mw-createacct-benefits-container .mw-number-text p{color:var(--muted)}
+
+/* ---------- keep the deliberate exceptions ---------- */
+.skin-lcars .mw-body-content #wpTextbox1{border:2px solid var(--line)!important;border-left:12px solid var(--orange)!important;border-radius:4px 0 0 4px!important}
+.skin-lcars .mw-body-content .editOptions .oo-ui-textInputWidget input{border-color:var(--orange)!important;border-radius:12px!important}
+.skin-lcars .mw-body-content .editButtons #mw-editform-cancel .oo-ui-buttonElement-button{background:var(--mauve)!important}
+.skin-lcars .mw-parser-output .tool input{border-color:var(--accent,var(--orange))!important;color:var(--yellow)!important}
+.skin-lcars .mw-parser-output .filters input{border-radius:999px!important;border-color:var(--accent,var(--orange))!important}
+.skin-lcars .mw-body-content .wikiEditor-ui-toolbar .oo-ui-toggleButtonWidget>.oo-ui-buttonElement-button{background:var(--pill,var(--blue))!important}
+
+/* ==========================================================================
+   LIBRARY PAGE PARTS
+   Department bars ({{Dept nav}}), button grids, record tags ({{Tag}}), archive notes
+   ({{Note}}), stat boxes, cards, data tables, timelines and filters, collapsible
+   reports, schematics ({{Diagram}}), warning boxes and the calculators.
+   These only take effect on pages that use those classes, and only in this skin.
+   ========================================================================== */
+:root{--green:#66cc99;--accent:var(--orange)}
+/* department accent colour, set by the marker in {{Dept nav}} */
+.mw-body-content:has(.dept-orange){--accent:var(--orange)}
+.mw-body-content:has(.dept-mauve){--accent:var(--mauve)}
+.mw-body-content:has(.dept-yellow){--accent:var(--yellow)}
+.mw-body-content:has(.dept-blue){--accent:var(--blue)}
+.mw-body-content:has(.dept-lavender){--accent:var(--lavender)}
+.mw-body-content:has(.dept-red){--accent:var(--red)}
+.mw-body-content:has(.dept-green){--accent:var(--green)}
+.dept-mark{display:none}
+
+/* ---------- navigation bars (from {{Dept nav}}) ---------- */
+.mw-body-content .dept-bar,.mw-body-content .rec-bar{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 6px}
+.mw-body-content .dept-bar>span>a,.mw-body-content .rec-bar>span>a,.mw-body-content :is(.btn-grid,.btn-grid>p)>span>a{
+  display:block;padding:2px 14px;border-radius:0;color:#000;text-transform:uppercase;font-family:"Antonio","Arial Narrow",sans-serif;
+  font-size:.95rem;letter-spacing:.04em;line-height:1.4}
+.mw-body-content .dept-bar>span:first-child>a{border-radius:12px 0 0 12px}
+.mw-body-content .dept-bar>span:last-child>a{border-radius:0 12px 12px 0}
+.mw-body-content .rec-bar{margin-bottom:14px}
+.mw-body-content .rec-bar>span>a{font-size:.85rem;border-radius:999px;filter:brightness(.92)}
+.mw-body-content .c-orange>a{background:var(--orange)} .mw-body-content .c-yellow>a{background:var(--yellow)}
+.mw-body-content .c-blue>a{background:var(--blue)} .mw-body-content .c-mauve>a{background:var(--mauve)}
+.mw-body-content .c-lavender>a{background:var(--lavender)} .mw-body-content .c-red>a{background:var(--red)}
+.mw-body-content .c-green>a{background:var(--green)}
+.mw-body-content .dept-bar a:hover,.mw-body-content .rec-bar a:hover,.mw-body-content .btn-grid a:hover{color:#000;filter:brightness(1.15)}
+
+/* section jump buttons */
+.mw-body-content .jump{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 18px}
+.mw-body-content .jump a{padding:2px 12px;border-radius:999px;background:var(--panel);border:1px solid var(--accent);
+  color:var(--accent);font-family:"Antonio",sans-serif;font-size:.85rem;text-transform:uppercase}
+.mw-body-content .jump a:hover{background:var(--accent);color:#000}
+
+/* button grid */
+#mw-content-text{container-type:inline-size}
+/* buttons written one per line get wrapped in a paragraph; let them join the grid anyway */
+.mw-body-content .btn-grid>p{display:contents}
+.mw-body-content :is(.btn-grid,.btn-grid>p)>span{display:flex}
+.mw-body-content .btn-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:1em 0 1.6em}
+/* always an even number of columns, so each rounded/square pair stays on one line */
+@container (min-width:790px){.mw-body-content .btn-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@container (min-width:1190px){.mw-body-content .btn-grid{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@container (min-width:1590px){.mw-body-content .btn-grid{grid-template-columns:repeat(8,minmax(0,1fr))}}
+/* label laid out as wrapping words, so "&" stays inline with its neighbours */
+.mw-body-content :is(.btn-grid,.btn-grid>p)>span>a{display:flex;flex-flow:row wrap;justify-content:flex-end;align-content:flex-end;column-gap:.28em;
+  flex:1 1 auto;min-height:64px;padding:6px 14px;text-align:right;font-size:1.05rem;line-height:1.1;overflow-wrap:anywhere;border-radius:0 18px 18px 0}
+.mw-body-content :is(.btn-grid,.btn-grid>p)>span:nth-child(odd)>a{border-radius:18px 0 0 18px}
+.mw-body-content :is(.btn-grid,.btn-grid>p)>span:nth-child(odd):last-child>a{border-radius:18px}
+.mw-body-content .btn-grid small{display:block;flex-basis:100%;font-size:.72rem;opacity:.75}
+
+/* ---------- record text ---------- */
+.mw-body-content .lede{font-size:1.15rem;color:#fff;border-left:4px solid var(--accent);padding-left:12px}
+.mw-body-content h2{color:var(--accent);border-bottom-color:var(--accent)}
+.mw-body-content strong{color:#fff}
+.mw-body-content code{font-family:"Courier New",monospace;color:#ddddff;background:var(--panel);padding:0 4px;border-radius:4px}
+
+/* classification tags */
+.tag{display:inline-block;padding:0 8px;margin-right:6px;border-radius:999px;color:#000;font-family:"Antonio",sans-serif;
+  font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;vertical-align:.12em;line-height:1.5}
+.tag-c{background:var(--orange)} .tag-b{background:var(--lavender)} .tag-r{background:var(--green)} .tag-x{background:var(--blue)} .tag-o{background:var(--yellow)}
+
+/* archive notes (hidden until switched on) */
+.ooc{display:none;margin:0 4px;padding:0 8px;border:1px dashed var(--muted);border-radius:8px;color:var(--muted);font-size:.82rem}
+.ooc::before{content:"Archive note: ";color:var(--lavender)}
+body.show-notes .ooc{display:inline}
+.notes-toggle{border:0;border-radius:12px;background:var(--lavender);color:#000;font:inherit;font-family:"Antonio",sans-serif;
+  text-transform:uppercase;padding:2px 14px;cursor:pointer;margin-left:8px}
+.notes-toggle[aria-pressed="true"]{background:var(--yellow)}
+
+/* tables */
+.mw-body-content .table-wrap{overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;margin:.6em 0 1.2em}
+.mw-body-content table.data{border-collapse:separate;border-spacing:8px;width:100%;margin:0}
+.mw-body-content table.data th{background:var(--panel);border:1px solid color-mix(in srgb,var(--accent) 50%,transparent);
+  border-left:12px solid var(--accent);border-radius:4px 14px 14px 4px;padding:3px 10px;color:var(--yellow);font-weight:400;
+  text-align:left;text-transform:uppercase;font-size:.9rem;vertical-align:top;font-family:"Antonio",sans-serif}
+.mw-body-content table.data td{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:4px 10px;vertical-align:top;line-height:1.35}
+.mw-body-content table.data td:first-child{color:var(--accent);font-family:"Antonio",sans-serif;letter-spacing:.03em}
+
+/* callouts */
+.mw-body-content .note{background:var(--panel);border:1px solid var(--line);border-left:12px solid var(--blue);border-radius:4px 16px 16px 4px;padding:10px 16px;margin:1em 0;max-width:90ch}
+.mw-body-content .note.warn{border-left-color:var(--red)} .mw-body-content .note.idea{border-left-color:var(--yellow)} .mw-body-content .note.real{border-left-color:var(--green)}
+.mw-body-content .memo{background:var(--panel);border:1px solid var(--line);border-top:8px solid var(--accent);border-radius:4px 4px 16px 16px;padding:10px 16px;margin:1em 0;max-width:90ch}
+.mw-body-content .memo .from{font-family:"Antonio",sans-serif;color:var(--yellow);text-transform:uppercase;font-size:.9rem}
+.mw-body-content .caution,.mw-body-content .danger{border-radius:4px 14px 14px 4px;padding:6px 14px;margin:.8em 0;max-width:90ch}
+.mw-body-content .caution{background:#1a0d00;border:1px solid var(--orange);border-left:12px solid var(--orange)}
+.mw-body-content .danger{background:#1a0505;border:1px solid var(--red);border-left:12px solid var(--red)}
+.mw-body-content .caution b,.mw-body-content .danger b{font-family:"Antonio",sans-serif;font-weight:400;letter-spacing:.08em}
+.mw-body-content .caution b{color:var(--orange)} .mw-body-content .danger b{color:var(--mauve)}
+.mw-body-content .warnline{color:var(--mauve);font-family:"Antonio",sans-serif;text-transform:uppercase;letter-spacing:.06em}
+
+/* fact cards and spec blocks */
+.mw-body-content .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:1em 0 1.4em}
+.mw-body-content .card{background:var(--panel);border:1px solid var(--line);border-left:12px solid var(--accent);border-radius:4px 14px 14px 4px;padding:8px 14px;display:flex;flex-direction:column}
+.mw-body-content .card .k{font-size:.8rem;color:var(--muted);text-transform:uppercase}
+.mw-body-content .card .v{font-size:1.3rem;color:var(--yellow);text-transform:uppercase;font-family:"Antonio",sans-serif}
+.mw-body-content .spec{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:6px;margin:1em 0}
+.mw-body-content .spec>div{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:4px 10px}
+.mw-body-content .spec b{display:block;font-family:"Antonio",sans-serif;font-weight:400;font-size:.75rem;color:var(--muted);text-transform:uppercase}
+.mw-body-content .spec span{color:var(--yellow);font-family:"Antonio",sans-serif;font-size:1.05rem}
+
+/* numbered procedures and checklists */
+.mw-body-content ol.proc{counter-reset:step;list-style:none;padding:0;margin-left:0}
+.mw-body-content ol.proc>li{counter-increment:step;position:relative;padding:6px 10px 6px 54px;margin:6px 0;background:var(--panel);
+  border:1px solid var(--line);border-radius:6px 16px 16px 6px;list-style:none}
+.mw-body-content ol.proc>li::before{content:counter(step,decimal-leading-zero);position:absolute;left:0;top:0;bottom:0;width:42px;
+  display:flex;align-items:center;justify-content:center;background:var(--accent);color:#000;border-radius:6px 0 0 6px;font-family:"Antonio",sans-serif}
+.mw-body-content ul.check>li{padding-left:30px}
+.mw-body-content ul.check>li::before{width:14px;height:14px;top:.25em;bottom:auto;border:2px solid var(--yellow);background:none;border-radius:3px;box-shadow:none}
+
+/* diagrams */
+.mw-body-content .diagram{max-width:1100px;margin:1em 0 1.6em;background:#050508;border:1px solid var(--line);border-left:12px solid var(--accent);border-radius:4px 18px 18px 4px;padding:12px}
+.mw-body-content .diagram.narrow-1{max-width:620px}
+.mw-body-content .diagram img{width:100%;height:auto;max-width:100%;border:0;border-radius:0;box-sizing:border-box;display:block}
+.mw-body-content .diagram a{background:none;padding:0;border-radius:0}
+.mw-body-content .diagram .caption{margin-top:8px;color:var(--muted);font-size:.85rem;text-transform:uppercase;font-family:"Antonio",sans-serif}
+
+/* status board */
+.mw-body-content .status-board{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:6px;margin:1em 0}
+.mw-body-content .status-board a{display:grid;grid-template-columns:12px 1fr auto;align-items:center;gap:10px;padding:6px 12px 6px 0;
+  background:var(--panel);border:1px solid var(--line);border-radius:4px 14px 14px 4px;color:var(--text);text-transform:uppercase;font-family:"Antonio",sans-serif}
+.mw-body-content .status-board a::before{content:"";align-self:stretch;background:var(--accent);border-radius:3px 0 0 3px}
+.mw-body-content .status-board a:hover{border-color:var(--accent);color:#fff;filter:none}
+.mw-body-content .status-board .st{font-size:.8rem;color:var(--green)} .mw-body-content .status-board .st.amber{color:var(--yellow)}
+
+/* filters, timelines, registries */
+.mw-body-content .filters{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 14px}
+.mw-body-content .filters button,.mw-body-content .filters input{font:inherit;font-size:.85rem;text-transform:uppercase;border-radius:999px;padding:3px 14px;cursor:pointer;font-family:"Antonio",sans-serif}
+.mw-body-content .filters button{background:var(--panel);border:1px solid var(--accent);color:var(--accent)}
+.mw-body-content .filters button[aria-pressed="true"]{background:var(--accent);color:#000}
+.mw-body-content .filters input{background:#000;border:2px solid var(--accent);color:var(--yellow);text-transform:none;cursor:text;min-width:200px}
+.mw-body-content ul.tl{list-style:none;padding:0;margin:0;border-left:4px solid var(--accent)}
+.mw-body-content ul.tl>li{position:relative;padding:8px 12px 8px 22px;margin:0;list-style:none}
+.mw-body-content ul.tl>li::before{display:none}
+.mw-body-content .tl .dot{position:absolute;left:-10px;top:14px;width:16px;height:16px;border-radius:50%;background:#000;border:3px solid var(--accent)}
+.mw-body-content .tl .tl-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px}
+.mw-body-content .tl .yr{font-family:"Antonio",sans-serif;color:var(--yellow);font-size:1.15rem}
+.mw-body-content .tl .sep{color:var(--muted)}
+.mw-body-content .tl .cat{font-family:"Antonio",sans-serif;font-size:.85rem;color:var(--blue);text-transform:uppercase}
+.mw-body-content .tl li.era h3{margin:0}
+.mw-body-content ul.tl>li>p{margin:.3em 0}
+.mw-body-content .reg{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+.mw-body-content .reg>div{background:var(--panel);border:1px solid var(--line);border-left:12px solid var(--accent);border-radius:4px 16px 16px 4px;padding:8px 14px}
+.mw-body-content .reg h3{margin:.1em 0 .2em;color:var(--yellow)}
+.mw-body-content .reg .meta{font-family:"Antonio",sans-serif;font-size:.8rem;color:var(--muted);text-transform:uppercase}
+.mw-body-content .reg dl{margin:.3em 0;display:grid;grid-template-columns:auto 1fr;gap:2px 10px}
+.mw-body-content .reg dt{font-family:"Antonio",sans-serif;font-size:.78rem;color:var(--blue);text-transform:uppercase;font-weight:400}
+.mw-body-content .reg dd{margin:0;font-size:.95rem;line-height:1.4}
+.mw-body-content [hidden]{display:none!important}
+
+/* collapsible full reports */
+.mw-body-content button.mw-collapsible-toggle{float:none;display:inline-block;margin:.3em 0;padding:1px 12px;border-radius:999px;
+  border:1px solid var(--accent);background:none;color:var(--accent);font-family:"Antonio",sans-serif;font-size:.8rem;text-transform:uppercase;cursor:pointer}
+.mw-body-content button.mw-collapsible-toggle .mw-collapsible-text{color:inherit;background:none;padding:0;border:0}
+.mw-body-content button.mw-collapsible-toggle-expanded{background:var(--accent);color:#000}
+.mw-body-content button.mw-collapsible-toggle:hover{filter:brightness(1.15)}
+.mw-body-content .report{margin:.4em 0 .2em;max-width:90ch}
+.mw-body-content .report .mw-collapsible-toggle{float:none;display:inline-block}
+.mw-body-content .report .mw-collapsible-text{display:inline-block;padding:1px 12px;border-radius:999px;border:1px solid var(--accent);
+  color:var(--accent);font-family:"Antonio",sans-serif;font-size:.8rem;text-transform:uppercase;background:none}
+.mw-body-content .report .mw-collapsible-toggle-expanded .mw-collapsible-text{background:var(--accent);color:#000}
+.mw-body-content .report .body{margin-top:8px;padding:8px 14px;background:var(--panel);border:1px solid var(--line);border-left:8px solid var(--accent);border-radius:4px 14px 14px 4px}
+
+/* calculators */
+.mw-parser-output .tool{background:var(--panel);border:1px solid var(--line);border-top:10px solid var(--accent);border-radius:4px 4px 18px 18px;padding:12px 16px;margin:1em 0 1.6em;max-width:760px}
+.mw-parser-output .tool label{display:block;font-size:.85rem;color:var(--muted);text-transform:uppercase;margin:6px 0 2px}
+.mw-parser-output .tool input{background:#000;color:var(--yellow);border:2px solid var(--accent);border-radius:10px;padding:4px 10px;font:inherit;width:100%;box-sizing:border-box}
+.mw-parser-output .tool .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+.mw-parser-output .tool .presets{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.mw-parser-output .tool button{background:var(--lavender);color:#000;border:0;border-radius:999px;padding:2px 12px;font:inherit;font-size:.85rem;text-transform:uppercase;cursor:pointer}
+.mw-parser-output .tool .out{margin-top:10px;padding:8px 12px;background:#000;border-radius:10px;color:var(--yellow);font-size:1.1rem;line-height:1.5}
+/* MediaWiki adds [brackets] around default toggles; LCARS buttons don't need them */
+.mw-body-content .mw-collapsible-toggle-default::before,.mw-body-content .mw-collapsible-toggle-default::after{content:none!important}
+
+/* phones: smaller button labels; data tables fit the screen instead of scrolling sideways */
+@media (max-width:720px){
+.mw-body-content :is(.btn-grid,.btn-grid>p)>span>a{font-size:.9rem;padding:6px 10px}
+.mw-body-content table.data{table-layout:fixed;border-spacing:4px}
+.mw-body-content table.data th,.mw-body-content table.data td{overflow-wrap:anywhere}
+.mw-body-content table.data .tag{white-space:normal}}
+
+/* ---------- plain inline links ({{L}}) ----------
+   Ordinary words that lead somewhere, without the pill. Pills stay the default for [[links]]. */
+.mw-body-content .lk a,.mw-body-content .lk a:visited{display:inline;max-width:none;padding:0;border-radius:0;background:none;
+  color:var(--blue);line-height:inherit;vertical-align:baseline;text-decoration:none;border-bottom:1px dotted rgba(153,153,204,.75);filter:none}
+.mw-body-content .lk a:hover{color:var(--orange);border-bottom-color:var(--orange);filter:none}
+.mw-body-content .lk a.new{background:none;color:#c9a3c9;border-bottom:1px dashed rgba(204,153,204,.6)}   /* page not written yet */
+.mw-body-content .lk a.mw-selflink{color:inherit;border-bottom:0}
+.mw-body-content .lede .lk a{color:var(--blue)}
+.mw-body-content .tl .lk a,.mw-body-content table.data .lk a{border-bottom-style:dotted}
+.mw-body-content .az-jump{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px}
+.mw-body-content .az-jump a{min-width:2.2em;text-align:center}
+.mw-body-content .az-list{line-height:1.9}

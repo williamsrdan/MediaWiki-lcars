@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 240" role="img"><title>Sample schematic</title>
+<rect x="20" y="60" width="600" height="120" rx="60" fill="none" stroke="#9999cc" stroke-width="3"/>
+<rect x="60" y="95" width="160" height="50" rx="25" fill="#ff9900"/>
+<rect x="240" y="95" width="160" height="50" rx="8" fill="#cc99cc"/>
+<rect x="420" y="95" width="160" height="50" rx="25" fill="#9999cc"/>
+<path d="M220 120H240M400 120H420" stroke="#ffcc66" stroke-width="6"/>
+<g font-family="sans-serif" font-size="15" fill="#000" text-anchor="middle"><text x="140" y="126">INTAKE</text><text x="320" y="126">COUPLING</text><text x="500" y="126">OUTPUT</text></g>
+<g font-family="sans-serif" font-size="13" fill="#ffe9c7" text-anchor="middle"><text x="320" y="40">SAMPLE SCHEMATIC</text><text x="320" y="214">ANY SVG WORKS IN {{DIAGRAM}}</text></g>
+</svg>

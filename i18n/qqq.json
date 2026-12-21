@@ -1,0 +1,8 @@
+{
+	"@metadata": {
+		"authors": [
+			"WRD"
+		]
+	},
+	"lcars-readout": "Rotating readout line in the elbow. One entry per line; %CODE% shows a random code like 47-2918. Set to - to hide the readout."
+}

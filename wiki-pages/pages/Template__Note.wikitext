@@ -1,0 +1,1 @@
+<includeonly><span class="ooc" title="Archive note">{{{1}}}</span></includeonly><noinclude>A note hidden until the reader presses the ARCHIVE NOTES button (the button appears only on pages that contain a note). Use it for sources or out-of-story remarks. Usage: <code><nowiki>{{Note|Source: episode name.}}</nowiki></code></noinclude>

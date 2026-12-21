@@ -1,0 +1,1 @@
+<includeonly><span class="tag tag-o">Foreign archive</span></includeonly><noinclude>Label for <code><nowiki>{{Tag|o}}</nowiki></code>. Change the text to suit your wiki.</noinclude>

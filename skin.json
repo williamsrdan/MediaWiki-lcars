@@ -1,0 +1,59 @@
+{
+	"name": "Lcars",
+	"version": "2.2",
+	"author": [
+		"WRD",
+		"Claude (Anthropic)"
+	],
+	"url": "https://www.mediawiki.org/wiki/Skin:Lcars",
+	"descriptionmsg": "lcars-desc",
+	"license-name": "GPL-2.0-or-later",
+	"type": "skin",
+	"requires": {
+		"MediaWiki": ">= 1.39.0"
+	},
+	"ValidSkinNames": {
+		"lcars": {
+			"displayname": "LCARS",
+			"class": "SkinMustache",
+			"args": [
+				{
+					"name": "lcars",
+					"styles": [
+						"skins.lcars.styles"
+					],
+					"scripts": [
+						"skins.lcars.scripts"
+					],
+					"responsive": true,
+					"templateDirectory": "templates"
+				}
+			]
+		}
+	},
+	"MessagesDirs": {
+		"Lcars": [
+			"i18n"
+		]
+	},
+	"ResourceModules": {
+		"skins.lcars.styles": {
+			"styles": [
+				"resources/lcars.css"
+			]
+		},
+		"skins.lcars.scripts": {
+			"scripts": [
+				"resources/lcars.js"
+			],
+			"messages": [
+				"lcars-readout"
+			]
+		}
+	},
+	"ResourceFileModulePaths": {
+		"localBasePath": "",
+		"remoteSkinPath": "Lcars"
+	},
+	"manifest_version": 1
+}

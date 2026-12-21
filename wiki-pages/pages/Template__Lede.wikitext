@@ -1,0 +1,1 @@
+<includeonly><p class="lede">{{{1}}}</p></includeonly><noinclude>Large opening paragraph. Usage: <code><nowiki>{{Lede|text}}</nowiki></code></noinclude>

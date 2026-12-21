@@ -1,0 +1,179 @@
+<mediawiki xmlns="http://www.mediawiki.org/xml/export-0.11/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mediawiki.org/xml/export-0.11/ http://www.mediawiki.org/xml/export-0.11.xsd" version="0.11" xml:lang="en">
+<page><title>Template:Dept nav</title><ns>10</ns><revision><timestamp>2026-12-20T13:00:00Z</timestamp><contributor><username>LCARS skin</username></contributor><comment>LCARS skin starter kit</comment><model>wikitext</model><format>text/x-wiki</format><text xml:space="preserve">&lt;includeonly&gt;{{Dept nav/{{{1|main}}}}}&lt;/includeonly&gt;&lt;noinclude&gt;
+Department bar (and optional record bar) shown at the top of a page. It also sets the page&#x27;s accent colour.
+
+Usage: &lt;code&gt;&lt;nowiki&gt;{{Dept nav|engineering}}&lt;/nowiki&gt;&lt;/code&gt; loads [[Template:Dept nav/engineering]]. With no key it loads [[Template:Dept nav/main]].
+
+To add a department, copy one of the subpages to a new name and edit its buttons. See the skin&#x27;s documentation for the classes used.
+&lt;/noinclude&gt;</text></revision></page>
+<page><title>Template:Dept nav/main</title><ns>10</ns><revision><timestamp>2026-12-20T13:00:00Z</timestamp><contributor><username>LCARS skin</username></contributor><comment>LCARS skin starter kit</comment><model>wikitext</model><format>text/x-wiki</format><text xml:space="preserve">&lt;includeonly&gt;&lt;span class=&quot;dept-mark dept-orange&quot;&gt;&lt;/span&gt;&lt;div class=&quot;dept-bar&quot;&gt;&lt;span class=&quot;c-orange&quot;&gt;[[Main page]]&lt;/span&gt;&lt;span class=&quot;c-mauve&quot;&gt;[[Command]]&lt;/span&gt;&lt;span class=&quot;c-orange&quot;&gt;[[Engineering]]&lt;/span&gt;&lt;span class=&quot;c-blue&quot;&gt;[[Sciences]]&lt;/span&gt;&lt;span class=&quot;c-lavender&quot;&gt;[[Medical]]&lt;/span&gt;&lt;span class=&quot;c-blue&quot;&gt;[[Library]]&lt;/span&gt;&lt;/div&gt;&lt;/includeonly&gt;&lt;noinclude&gt;Example department bar. Edit the page names and colours to suit your wiki.&lt;/noinclude&gt;</text></revision></page>
+<page><title>Template:Dept nav/engineering</title><ns>10</ns><revision><timestamp>2026-12-20T13:00:00Z</timestamp><contributor><username>LCARS skin</username></contributor><comment>LCARS skin starter kit</comment><model>wikitext</model><format>text/x-wiki</format><text xml:space="preserve">&lt;includeonly&gt;&lt;span class=&quot;dept-mark dept-orange&quot;&gt;&lt;/span&gt;&lt;div class=&quot;dept-bar&quot;&gt;&lt;span class=&quot;c-orange&quot;&gt;[[Main page]]&lt;/span&gt;&lt;span class=&quot;c-mauve&quot;&gt;[[Command]]&lt;/span&gt;&lt;span class=&quot;c-orange&quot;&gt;[[Engineering]]&lt;/span&gt;&lt;span class=&quot;c-blue&quot;&gt;[[Sciences]]&lt;/span&gt;&lt;span class=&quot;c-lavender&quot;&gt;[[Medical]]&lt;/span&gt;&lt;span class=&quot;c-blue&quot;&gt;[[Library]]&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;rec-bar&quot;&gt;&lt;span class=&quot;c-orange&quot;&gt;[[Warp propulsion]]&lt;/span&gt;&lt;span class=&quot;c-orange&quot;&gt;[[Power grid]]&lt;/span&gt;&lt;span class=&quot;c-orange&quot;&gt;[[Diagnostics]]&lt;/span&gt;&lt;/div&gt;&lt;/includeonly&gt;&lt;noinclude&gt;Example department with a record bar (second row). &lt;code&gt;dept-orange&lt;/code&gt; sets the page accent; other choices: dept-mauve, dept-yellow, dept-blue, dept-lavender, dept-red, dept-green.&lt;/noinclude&gt;</text></revision></page>
+<page><title>Template:Tag</title><ns>10</ns><revision><timestamp>2026-12-20T13:00:00Z</timestamp><contributor><username>LCARS skin</username></contributor><comment>LCARS skin starter kit</comment><model>wikitext</model><format>text/x-wiki</format><text xml:space="preserve">&lt;includeonly&gt;{{Tag/{{{1}}}}}&lt;/includeonly&gt;&lt;noinclude&gt;Small coloured label at the start of a paragraph. Usage: &lt;code&gt;&lt;nowiki&gt;{{Tag|c}}&lt;/nowiki&gt;&lt;/code&gt;.
+* c = orange, b = lavender, r = green, x = blue, o = yellow
+Edit the subpages ([[Template:Tag/c]] and so on) to change the wording.&lt;/noinclude&gt;</text></revision></page>
+<page><title>Template:Tag/c</title><ns>10</ns><revision><timestamp>2026-12-20T13:00:00Z</timestamp><contributor><username>LCARS skin</username></contributor><comment>LCARS skin starter kit</comment><model>wikitext</model><format>text/x-wiki</format><text xml:space="preserve">&lt;includeonly&gt;&lt;span class=&quot;tag tag-c&quot;&gt;Fleet record&lt;/span&gt;&lt;/includeonly&gt;&lt;noinclude&gt;Label for &lt;code&gt;&lt;nowiki&gt;{{Tag|c}}&lt;/nowiki&gt;&lt;/code&gt;. Change the text to suit your wiki.&lt;/noinclude&gt;</text></revision></page>
+<page><title>Template:Tag/b</title><ns>10</ns><revision><timestamp>2026-12-20T13:00:00Z</timestamp><contributor><username>LCARS skin</username></contributor><comment>LCARS skin starter kit</comment><model>wikitext</model><format>text/x-wiki</format><text xml:space="preserve">&lt;includeonly&gt;&lt;span class=&quot;tag tag-b&quot;&gt;Technical reference&lt;/span&gt;&lt;/includeonly&gt;&lt;noinclude&gt;Label for &lt;code&gt;&lt;nowiki&gt;{{Tag|b}}&lt;/nowiki&gt;&lt;/code&gt;. Change the text to suit your wiki.&lt;/noinclude&gt;</text></revision></page>
+<page><title>Template:Tag/r</title><ns>10</ns><revision><timestamp>2026-12-20T13:00:00Z</timestamp><contributor><username>LCARS skin</username></contributor><comment>LCARS skin starter kit</comment><model>wikitext</model><format>text/x-wiki</format><text xml:space="preserve">&lt;includeonly&gt;&lt;span class=&quot;tag tag-r&quot;&gt;Pre-warp record&lt;/span&gt;&lt;/includeonly&gt;&lt;noinclude&gt;Label for &lt;code&gt;&lt;nowiki&gt;{{Tag|r}}&lt;/nowiki&gt;&lt;/code&gt;. Change the text to suit your wiki.&lt;/noinclude&gt;</text></revision></page>
+<page><title>Template:Tag/x</title><ns>10</ns><revision><timestamp>2026-12-20T13:00:00Z</timestamp><contributor><username>LCARS skin</username></contributor><comment>LCARS skin starter kit</comment><model>wikitext</model><format>text/x-wiki</format><text xml:space="preserve">&lt;includeonly&gt;&lt;span class=&quot;tag tag-x&quot;&gt;Library analysis&lt;/span&gt;&lt;/includeonly&gt;&lt;noinclude&gt;Label for &lt;code&gt;&lt;nowiki&gt;{{Tag|x}}&lt;/nowiki&gt;&lt;/code&gt;. Change the text to suit your wiki.&lt;/noinclude&gt;</text></revision></page>
+<page><title>Template:Tag/o</title><ns>10</ns><revision><timestamp>2026-12-20T13:00:00Z</timestamp><contributor><username>LCARS skin</username></contributor><comment>LCARS skin starter kit</comment><model>wikitext</model><format>text/x-wiki</format><text xml:space="preserve">&lt;includeonly&gt;&lt;span class=&quot;tag tag-o&quot;&gt;Foreign archive&lt;/span&gt;&lt;/includeonly&gt;&lt;noinclude&gt;Label for &lt;code&gt;&lt;nowiki&gt;{{Tag|o}}&lt;/nowiki&gt;&lt;/code&gt;. Change the text to suit your wiki.&lt;/noinclude&gt;</text></revision></page>
+<page><title>Template:L</title><ns>10</ns><revision><timestamp>2026-12-20T13:00:00Z</timestamp><contributor><username>LCARS skin</username></contributor><comment>LCARS skin starter kit</comment><model>wikitext</model><format>text/x-wiki</format><text xml:space="preserve">&lt;includeonly&gt;&lt;span class=&quot;lk&quot;&gt;[[{{{1}}}|{{{2|{{{1}}}}}}]]&lt;/span&gt;&lt;/includeonly&gt;&lt;noinclude&gt;Plain inline link without the pill button. Usage: &lt;code&gt;&lt;nowiki&gt;{{L|Page name|shown text}}&lt;/nowiki&gt;&lt;/code&gt;. Ordinary &lt;code&gt;&lt;nowiki&gt;[[links]]&lt;/nowiki&gt;&lt;/code&gt; stay pills.&lt;/noinclude&gt;</text></revision></page>
+<page><title>Template:Note</title><ns>10</ns><revision><timestamp>2026-12-20T13:00:00Z</timestamp><contributor><username>LCARS skin</username></contributor><comment>LCARS skin starter kit</comment><model>wikitext</model><format>text/x-wiki</format><text xml:space="preserve">&lt;includeonly&gt;&lt;span class=&quot;ooc&quot; title=&quot;Archive note&quot;&gt;{{{1}}}&lt;/span&gt;&lt;/includeonly&gt;&lt;noinclude&gt;A note hidden until the reader presses the ARCHIVE NOTES button (the button appears only on pages that contain a note). Use it for sources or out-of-story remarks. Usage: &lt;code&gt;&lt;nowiki&gt;{{Note|Source: episode name.}}&lt;/nowiki&gt;&lt;/code&gt;&lt;/noinclude&gt;</text></revision></page>
+<page><title>Template:Diagram</title><ns>10</ns><revision><timestamp>2026-12-20T13:00:00Z</timestamp><contributor><username>LCARS skin</username></contributor><comment>LCARS skin starter kit</comment><model>wikitext</model><format>text/x-wiki</format><text xml:space="preserve">&lt;includeonly&gt;&lt;div class=&quot;diagram narrow-{{{narrow|0}}}&quot;&gt;[[File:{{{1}}}.svg|link=|alt={{{1}}} schematic]]&lt;div class=&quot;caption&quot;&gt;{{{2|}}}&lt;/div&gt;&lt;/div&gt;&lt;/includeonly&gt;&lt;noinclude&gt;Schematic in a framed panel with a caption. The file must be an SVG named &lt;code&gt;NAME.svg&lt;/code&gt;. Usage: &lt;code&gt;&lt;nowiki&gt;{{Diagram|NAME|Caption}}&lt;/nowiki&gt;&lt;/code&gt;; add &lt;code&gt;narrow=1&lt;/code&gt; for a narrower figure.&lt;/noinclude&gt;</text></revision></page>
+<page><title>Template:Danger</title><ns>10</ns><revision><timestamp>2026-12-20T13:00:00Z</timestamp><contributor><username>LCARS skin</username></contributor><comment>LCARS skin starter kit</comment><model>wikitext</model><format>text/x-wiki</format><text xml:space="preserve">&lt;includeonly&gt;&lt;div class=&quot;danger&quot;&gt;&lt;b&gt;DANGER&lt;/b&gt; — {{{1}}}&lt;/div&gt;&lt;/includeonly&gt;&lt;noinclude&gt;Red warning box. Usage: &lt;code&gt;&lt;nowiki&gt;{{Danger|text}}&lt;/nowiki&gt;&lt;/code&gt;&lt;/noinclude&gt;</text></revision></page>
+<page><title>Template:Caution</title><ns>10</ns><revision><timestamp>2026-12-20T13:00:00Z</timestamp><contributor><username>LCARS skin</username></contributor><comment>LCARS skin starter kit</comment><model>wikitext</model><format>text/x-wiki</format><text xml:space="preserve">&lt;includeonly&gt;&lt;div class=&quot;caution&quot;&gt;&lt;b&gt;CAUTION&lt;/b&gt; — {{{1}}}&lt;/div&gt;&lt;/includeonly&gt;&lt;noinclude&gt;Yellow caution box. Usage: &lt;code&gt;&lt;nowiki&gt;{{Caution|text}}&lt;/nowiki&gt;&lt;/code&gt;&lt;/noinclude&gt;</text></revision></page>
+<page><title>Template:Lede</title><ns>10</ns><revision><timestamp>2026-12-20T13:00:00Z</timestamp><contributor><username>LCARS skin</username></contributor><comment>LCARS skin starter kit</comment><model>wikitext</model><format>text/x-wiki</format><text xml:space="preserve">&lt;includeonly&gt;&lt;p class=&quot;lede&quot;&gt;{{{1}}}&lt;/p&gt;&lt;/includeonly&gt;&lt;noinclude&gt;Large opening paragraph. Usage: &lt;code&gt;&lt;nowiki&gt;{{Lede|text}}&lt;/nowiki&gt;&lt;/code&gt;&lt;/noinclude&gt;</text></revision></page>
+<page><title>Template:Report</title><ns>10</ns><revision><timestamp>2026-12-20T13:00:00Z</timestamp><contributor><username>LCARS skin</username></contributor><comment>LCARS skin starter kit</comment><model>wikitext</model><format>text/x-wiki</format><text xml:space="preserve">&lt;includeonly&gt;&lt;div class=&quot;report mw-collapsible mw-collapsed&quot; data-expandtext=&quot;{{{open|Full report}}}&quot; data-collapsetext=&quot;{{{close|Hide report}}}&quot;&gt;&lt;div class=&quot;mw-collapsible-content body&quot;&gt;
+{{{1}}}
+&lt;/div&gt;&lt;/div&gt;&lt;/includeonly&gt;&lt;noinclude&gt;Collapsed box opened by a FULL REPORT button. Usage: &lt;code&gt;&lt;nowiki&gt;{{Report|text}}&lt;/nowiki&gt;&lt;/code&gt;; optional &lt;code&gt;open=&lt;/code&gt; and &lt;code&gt;close=&lt;/code&gt; change the button labels. For long reports with headings, write the HTML directly (see the skin documentation).&lt;/noinclude&gt;</text></revision></page>
+<page><title>Template:Spec item</title><ns>10</ns><revision><timestamp>2026-12-20T13:00:00Z</timestamp><contributor><username>LCARS skin</username></contributor><comment>LCARS skin starter kit</comment><model>wikitext</model><format>text/x-wiki</format><text xml:space="preserve">&lt;includeonly&gt;&lt;div&gt;&lt;b&gt;{{{1}}}&lt;/b&gt;&lt;span&gt;{{{2}}}&lt;/span&gt;&lt;/div&gt;&lt;/includeonly&gt;&lt;noinclude&gt;One cell of a stat box. Put several inside &lt;code&gt;&lt;nowiki&gt;&lt;div class=&quot;spec&quot;&gt; … &lt;/div&gt;&lt;/nowiki&gt;&lt;/code&gt;. Usage: &lt;code&gt;&lt;nowiki&gt;{{Spec item|Length|344 m}}&lt;/nowiki&gt;&lt;/code&gt;&lt;/noinclude&gt;</text></revision></page>
+<page><title>Template:Card</title><ns>10</ns><revision><timestamp>2026-12-20T13:00:00Z</timestamp><contributor><username>LCARS skin</username></contributor><comment>LCARS skin starter kit</comment><model>wikitext</model><format>text/x-wiki</format><text xml:space="preserve">&lt;includeonly&gt;&lt;div class=&quot;card&quot;&gt;&lt;span class=&quot;k&quot;&gt;{{{1}}}&lt;/span&gt;&lt;span class=&quot;v&quot;&gt;{{{2}}}&lt;/span&gt;&lt;/div&gt;&lt;/includeonly&gt;&lt;noinclude&gt;One card of a card row. Put several inside &lt;code&gt;&lt;nowiki&gt;&lt;div class=&quot;cards&quot;&gt; … &lt;/div&gt;&lt;/nowiki&gt;&lt;/code&gt;. Usage: &lt;code&gt;&lt;nowiki&gt;{{Card|Launched|2371}}&lt;/nowiki&gt;&lt;/code&gt;&lt;/noinclude&gt;</text></revision></page>
+<page><title>MediaWiki:Sidebar</title><ns>8</ns><revision><timestamp>2026-12-20T13:00:00Z</timestamp><contributor><username>LCARS skin</username></contributor><comment>LCARS skin starter kit</comment><model>wikitext</model><format>text/x-wiki</format><text xml:space="preserve">* navigation
+** mainpage|mainpage-description
+** Command|Command
+** Engineering|Engineering
+** Sciences|Sciences
+** Medical|Medical
+** Library|Library
+* tools
+** recentchanges-url|recentchanges
+** randompage-url|randompage
+** Special:AllPages|All pages
+** helppage|help-mediawiki
+</text></revision></page>
+<page><title>MediaWiki:Lcars-readout</title><ns>8</ns><revision><timestamp>2026-12-20T13:00:00Z</timestamp><contributor><username>LCARS skin</username></contributor><comment>LCARS skin starter kit</comment><model>wikitext</model><format>text/x-wiki</format><text xml:space="preserve">NCC-1701
+STARDATE 41153.7
+%CODE%</text></revision></page>
+<page><title>LCARS demo</title><ns>0</ns><revision><timestamp>2026-12-20T13:00:00Z</timestamp><contributor><username>LCARS skin</username></contributor><comment>LCARS skin starter kit</comment><model>wikitext</model><format>text/x-wiki</format><text xml:space="preserve">__NOTOC__
+{{Dept nav|engineering}}
+{{Lede|This page shows every content part that the LCARS skin styles. Copy any block into your own pages; the source of this page is the quickest reference.}}
+
+&lt;div class=&quot;jump&quot;&gt;[[#text|Text and links]][[#boxes|Boxes]][[#data|Data]][[#lists|Lists]][[#timeline|Timeline]][[#register|Register]][[#tools|Calculators]]&lt;/div&gt;
+
+&lt;span id=&quot;text&quot;&gt;&lt;/span&gt;
+== Text and links ==
+{{Tag|c}}A paragraph can start with a tag. Ordinary links such as [[Main Page]] are pill buttons; a page that does not exist yet, such as [[A page not written yet]], is a mauve pill; [https://www.mediawiki.org an external link] is yellow. Inside running text, use the plain link template for a quieter look: {{L|Main Page|the main page}}. {{Note|Archive notes like this one are hidden until the reader presses the ARCHIVE NOTES button.}}
+
+{{Tag|b}} {{Tag|r}} {{Tag|x}} {{Tag|o}} The five tag colours.
+
+Coloured buttons: &lt;span class=&quot;c-orange&quot;&gt;[[Main Page|Orange]]&lt;/span&gt; &lt;span class=&quot;c-mauve&quot;&gt;[[Main Page|Mauve]]&lt;/span&gt; &lt;span class=&quot;c-yellow&quot;&gt;[[Main Page|Yellow]]&lt;/span&gt; &lt;span class=&quot;c-blue&quot;&gt;[[Main Page|Blue]]&lt;/span&gt; &lt;span class=&quot;c-lavender&quot;&gt;[[Main Page|Lavender]]&lt;/span&gt; &lt;span class=&quot;c-red&quot;&gt;[[Main Page|Red]]&lt;/span&gt; &lt;span class=&quot;c-green&quot;&gt;[[Main Page|Green]]&lt;/span&gt;
+
+=== Button grid ===
+&lt;div class=&quot;btn-grid&quot;&gt;&lt;span class=&quot;c-orange&quot;&gt;[[Main Page|&lt;small&gt;Engineering&lt;/small&gt;Warp propulsion]]&lt;/span&gt;&lt;span class=&quot;c-orange&quot;&gt;[[Main Page|&lt;small&gt;Engineering&lt;/small&gt;Power grid]]&lt;/span&gt;&lt;span class=&quot;c-blue&quot;&gt;[[Main Page|&lt;small&gt;Sciences&lt;/small&gt;Star charts]]&lt;/span&gt;&lt;span class=&quot;c-lavender&quot;&gt;[[Main Page|&lt;small&gt;Medical&lt;/small&gt;Sickbay]]&lt;/span&gt;&lt;span class=&quot;c-mauve&quot;&gt;[[Main Page|&lt;small&gt;Command&lt;/small&gt;Crew &amp; duties]]&lt;/span&gt;&lt;span class=&quot;c-red&quot;&gt;[[Main Page|&lt;small&gt;Tactical&lt;/small&gt;Shields]]&lt;/span&gt;&lt;/div&gt;
+
+=== Status board ===
+&lt;div class=&quot;status-board&quot;&gt;[[Main Page|&lt;span&gt;Warp drive&lt;/span&gt;&lt;span class=&quot;st&quot;&gt;Nominal&lt;/span&gt;]] [[Main Page|&lt;span&gt;Shields&lt;/span&gt;&lt;span class=&quot;st amber&quot;&gt;Charging&lt;/span&gt;]] [[Main Page|&lt;span&gt;Life support&lt;/span&gt;&lt;span class=&quot;st&quot;&gt;Nominal&lt;/span&gt;]]&lt;/div&gt;
+
+&lt;span id=&quot;boxes&quot;&gt;&lt;/span&gt;
+== Boxes ==
+&lt;div class=&quot;spec&quot;&gt;
+{{Spec item|Length|344 m}}
+{{Spec item|Decks|15}}
+{{Spec item|Crew|141}}
+{{Spec item|Top speed|Warp 9.975}}
+&lt;/div&gt;
+
+&lt;div class=&quot;cards&quot;&gt;
+{{Card|Launched|2371}}
+{{Card|Class|Intrepid}}
+{{Card|Registry|NCC-00000}}
+&lt;/div&gt;
+
+&lt;div class=&quot;memo&quot;&gt;&lt;div class=&quot;from&quot;&gt;Chief Engineer // Bulletin&lt;/div&gt;
+A memo has a coloured top bar and a sender line.
+&lt;/div&gt;
+
+&lt;div class=&quot;note&quot;&gt;A plain note box.&lt;/div&gt;
+&lt;div class=&quot;note warn&quot;&gt;A warning note (red edge).&lt;/div&gt;
+&lt;div class=&quot;note idea&quot;&gt;An idea or tip (yellow edge).&lt;/div&gt;
+&lt;div class=&quot;note real&quot;&gt;A real-world fact (green edge).&lt;/div&gt;
+
+{{Caution|Yellow caution box.}}
+{{Danger|Red danger box.}}
+
+{{Diagram|Lcars-sample|A schematic in a framed panel. Any SVG works.}}
+
+{{Report|A collapsed report. Press the button to open it. Reports can hold any wikitext, including headings and tables.}}
+
+&lt;span id=&quot;data&quot;&gt;&lt;/span&gt;
+== Data ==
+&lt;div class=&quot;table-wrap&quot;&gt;
+&lt;table class=&quot;data&quot;&gt;
+&lt;tr&gt;&lt;th&gt;System&lt;/th&gt;&lt;th&gt;Status&lt;/th&gt;&lt;th&gt;Notes&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Warp core&lt;/td&gt;&lt;td&gt;Online&lt;/td&gt;&lt;td&gt;{{Tag|c}}Output nominal.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Deflector&lt;/td&gt;&lt;td&gt;Standby&lt;/td&gt;&lt;td&gt;{{Tag|x}}Recalibration due.&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;
+&lt;/div&gt;
+
+{| class=&quot;wikitable lcars-blue&quot;
+! Wikitable !! with !! a blue header
+|-
+| Standard || wikitable || markup
+|-
+| class=&quot;lcars-red&quot; | One red cell || works || too
+|}
+
+&lt;span id=&quot;lists&quot;&gt;&lt;/span&gt;
+== Lists ==
+* Bullets are blue bars.
+* They take the colour of an &lt;code&gt;lcars-…&lt;/code&gt; wrapper:
+&lt;div class=&quot;lcars-mauve&quot;&gt;
+* A bullet inside &lt;code&gt;&lt;nowiki&gt;&lt;div class=&quot;lcars-mauve&quot;&gt;&lt;/nowiki&gt;&lt;/code&gt;.
+&lt;/div&gt;
+
+&lt;ul class=&quot;check&quot;&gt;
+&lt;li&gt;A checklist item&lt;/li&gt;
+&lt;li&gt;Another checklist item&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;ol class=&quot;proc&quot;&gt;
+&lt;li&gt;Numbered procedure step.&lt;/li&gt;
+&lt;li&gt;Steps get large numbers.&lt;/li&gt;
+&lt;/ol&gt;
+
+&lt;span id=&quot;timeline&quot;&gt;&lt;/span&gt;
+== Timeline ==
+&lt;div class=&quot;filters&quot; data-filter=&quot;demo-tl&quot; data-cats=&quot;all:All;tech:Technology;contact:First contact&quot; data-placeholder=&quot;Search the timeline&quot;&gt;&lt;/div&gt;
+&lt;ul class=&quot;tl&quot; id=&quot;demo-tl&quot;&gt;
+&lt;li class=&quot;era&quot; data-cat=&quot;tech contact&quot;&gt;&lt;h3&gt;An era heading&lt;/h3&gt;&lt;/li&gt;
+&lt;li data-cat=&quot;tech&quot;&gt;&lt;span class=&quot;dot&quot;&gt;&lt;/span&gt;
+&lt;div class=&quot;tl-head&quot;&gt;&lt;span class=&quot;yr&quot;&gt;2063&lt;/span&gt;&lt;span class=&quot;sep&quot;&gt;–&lt;/span&gt;&lt;span class=&quot;cat&quot;&gt;Technology&lt;/span&gt;{{Tag|c}}&lt;/div&gt;
+&lt;p&gt;A timeline entry. The filter buttons above show and hide entries by their &lt;code&gt;data-cat&lt;/code&gt; words.&lt;/p&gt;
+&lt;div class=&quot;report mw-collapsible mw-collapsed&quot; data-expandtext=&quot;Full report&quot; data-collapsetext=&quot;Hide report&quot;&gt;&lt;div class=&quot;mw-collapsible-content body&quot;&gt;
+&lt;h4&gt;A report heading&lt;/h4&gt;
+&lt;p&gt;Long text for the entry.&lt;/p&gt;
+&lt;/div&gt;&lt;/div&gt;
+&lt;/li&gt;
+&lt;li data-cat=&quot;contact&quot;&gt;&lt;span class=&quot;dot&quot;&gt;&lt;/span&gt;
+&lt;div class=&quot;tl-head&quot;&gt;&lt;span class=&quot;yr&quot;&gt;2151&lt;/span&gt;&lt;span class=&quot;sep&quot;&gt;–&lt;/span&gt;&lt;span class=&quot;cat&quot;&gt;First contact&lt;/span&gt;{{Tag|r}}&lt;/div&gt;
+&lt;p&gt;Another entry, in a different category.&lt;/p&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;span id=&quot;register&quot;&gt;&lt;/span&gt;
+== Register ==
+&lt;div class=&quot;filters&quot; data-filter=&quot;demo-reg&quot; data-cats=&quot;all:All;a:Group A;b:Group B&quot; data-placeholder=&quot;Search the register&quot;&gt;&lt;/div&gt;
+&lt;div class=&quot;reg&quot; id=&quot;demo-reg&quot;&gt;
+&lt;div data-cat=&quot;a&quot;&gt;
+&lt;h3&gt;First item&lt;/h3&gt;
+&lt;div class=&quot;meta&quot;&gt;Group A · subtitle&lt;/div&gt;
+&lt;dl&gt;&lt;dt&gt;Length&lt;/dt&gt;&lt;dd&gt;about 225 m&lt;/dd&gt;&lt;dt&gt;Crew&lt;/dt&gt;&lt;dd&gt;about 80&lt;/dd&gt;&lt;/dl&gt;
+&lt;/div&gt;
+&lt;div data-cat=&quot;b&quot;&gt;
+&lt;h3&gt;Second item&lt;/h3&gt;
+&lt;div class=&quot;meta&quot;&gt;Group B · subtitle&lt;/div&gt;
+&lt;dl&gt;&lt;dt&gt;Length&lt;/dt&gt;&lt;dd&gt;about 640 m&lt;/dd&gt;&lt;dt&gt;Crew&lt;/dt&gt;&lt;dd&gt;about 1,000&lt;/dd&gt;&lt;/dl&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;span id=&quot;tools&quot;&gt;&lt;/span&gt;
+== Calculators ==
+Warp speed and travel time:
+&lt;div class=&quot;tool&quot; id=&quot;warp-calc&quot;&gt;&lt;/div&gt;
+
+Stardate converter:
+&lt;div class=&quot;tool&quot; id=&quot;sd-calc&quot;&gt;&lt;/div&gt;
+
+[[Category:LCARS demo]]
+</text></revision></page>
+<page><title>Category:LCARS demo</title><ns>14</ns><revision><timestamp>2026-12-20T13:00:00Z</timestamp><contributor><username>LCARS skin</username></contributor><comment>LCARS skin starter kit</comment><model>wikitext</model><format>text/x-wiki</format><text xml:space="preserve">Pages that demonstrate the LCARS skin.</text></revision></page>
+</mediawiki>

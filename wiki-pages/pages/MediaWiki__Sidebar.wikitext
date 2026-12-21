@@ -1,0 +1,12 @@
+* navigation
+** mainpage|mainpage-description
+** Command|Command
+** Engineering|Engineering
+** Sciences|Sciences
+** Medical|Medical
+** Library|Library
+* tools
+** recentchanges-url|recentchanges
+** randompage-url|randompage
+** Special:AllPages|All pages
+** helppage|help-mediawiki
